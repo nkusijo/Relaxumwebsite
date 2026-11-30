@@ -1,21 +1,23 @@
 # Relaxum
 
-A responsive, single-page storefront for Relaxum. The Music and Books collections use simple **coming-soon** panels until finalized titles, artwork, prices and digital files are available.
+A responsive, single-page storefront for Relaxum. The Music and Books collections remain unavailable while the six launch-preparation items below are being completed.
 
 ## Sections
 
 - Home
 - Music — coming soon
 - Books — coming soon
+- Launch preparation — six visible placeholders
 - About
 - Contact
 
-No product cards, checkout buttons, sample prices, or payment services are displayed.
+## Launch preparation placeholders
 
-## Before launch
+1. Music titles
+2. Music artwork
+3. Book titles
+4. Book covers
+5. Digital files
+6. Pricing, payment, and delivery setup
 
-- Add the finalized music and book collections.
-- Set prices and prepare digital-file delivery.
-- Choose and configure an approved payment service.
-- Add confirmed contact details and required legal information.
-- Configure `www.relaxumu.com` after domain registration.
+No products, prices, checkout buttons, or payment services are currently offered on the site.

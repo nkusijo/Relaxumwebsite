@@ -7,6 +7,19 @@
   <meta name="description" content="Relaxum — music and digital books coming soon.">
   <title>Relaxum — Music & Books</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .launch-prep { padding: 76px max(9vw,28px); background: #fff; }
+    .launch-prep-heading { max-width: 650px; margin: 0 auto 30px; text-align: center; }
+    .launch-prep-heading h2 { margin-bottom: 10px; font-size: clamp(28px,4vw,42px); }
+    .launch-prep-heading > p:last-child { color: #64718a; line-height: 1.7; }
+    .launch-list { max-width: 960px; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; list-style: none; }
+    .launch-item { min-height: 150px; padding: 22px; border: 1px solid #e6eaf2; border-radius: 13px; background: #f8faff; }
+    .launch-number { width: 30px; height: 30px; margin-bottom: 15px; display: grid; place-items: center; border-radius: 50%; background: #eaf0ff; color: #1746a2; font-size: 13px; font-weight: 700; }
+    .launch-item h3 { margin-bottom: 7px; font: 700 16px Manrope,Arial,sans-serif; }
+    .launch-item p { margin: 0; color: #64718a; font-size: 13px; line-height: 1.6; }
+    @media(max-width:760px) { .launch-prep { padding: 60px 24px; } .launch-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; } .launch-item { padding: 18px; } }
+    @media(max-width:460px) { .launch-list { grid-template-columns: 1fr; } .launch-item { min-height: 0; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -61,6 +74,22 @@
       <p class="eyebrow">Books</p>
       <h2>The digital book collection is coming soon.</h2>
       <p>Our digital books are being prepared.</p>
+    </section>
+
+    <section class="launch-prep" aria-labelledby="launch-prep-title">
+      <div class="launch-prep-heading">
+        <p class="eyebrow">Launch preparation</p>
+        <h2 id="launch-prep-title">What we're getting ready</h2>
+        <p>These are the six pieces still being prepared. No products are available to buy yet.</p>
+      </div>
+      <ol class="launch-list">
+        <li class="launch-item"><span class="launch-number">1</span><h3>Music titles</h3><p>Final song and album titles will be added here.</p></li>
+        <li class="launch-item"><span class="launch-number">2</span><h3>Music artwork</h3><p>Approved music cover artwork will be added here.</p></li>
+        <li class="launch-item"><span class="launch-number">3</span><h3>Book titles</h3><p>Final digital book titles will be added here.</p></li>
+        <li class="launch-item"><span class="launch-number">4</span><h3>Book covers</h3><p>Approved covers for the digital books will be added here.</p></li>
+        <li class="launch-item"><span class="launch-number">5</span><h3>Digital files</h3><p>Music and book files will be prepared for digital delivery.</p></li>
+        <li class="launch-item"><span class="launch-number">6</span><h3>Pricing, payment &amp; delivery</h3><p>Prices and a payment and delivery setup will be confirmed before launch.</p></li>
+      </ol>
     </section>
 
     <section class="about-section" id="about">
