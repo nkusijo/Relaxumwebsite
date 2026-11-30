@@ -1,4 +1,147 @@
-<!doctype html>  <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELAXUM | Relax. Discover. Learn. Connect.</title><link rel="stylesheet" href="styles.css"></head>  
-<body><div class="top">WELCOME TO RELAXUM · RELAX · DISCOVER · LEARN · CONNECT</div>  
-<header><a class="logo" href="#home"><b>R<span>.</span></b><span><strong>RELAXUM</strong><small>RELAX • DISCOVER • LEARN • CONNECT</small></span></a><button id="menu">☰</button><nav id="nav"><a href="#home">Home</a><a href="#news">News</a><a href="#economy">Economy & Politics</a><a href="#academy">Academy</a><a href="#leisure">Leisure</a><a href="#entertainment">Entertainment</a><a href="#innovation">Innovation</a><a href="#relaxdate">RELAXDATE</a><a href="#explore">Explore</a><a href="#chat">Chat</a><a href="#survey">Survey</a><a href="#shop">Shop</a><a href="#about">About Us</a><a href="#control">Control Centre</a></nav></header>  
-<main id="app"></main><footer><b>RELAXUM</b><p>Relax · Discover · Learn · Connect</p><small>© <span id="year"></span> RELAXUM</small></footer><div id="toast"></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1746a2">
+  <meta name="description" content="Relaxum — discover digital music and books, coming soon.">
+  <title>Relaxum — Music & Books</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Relaxum home">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span class="brand-name">Relaxum</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#music">Music</a>
+      <a href="#books">Books</a>
+      <a href="#about">About</a>
+      <a class="nav-contact" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">A little space for inspiration</p>
+        <h1>Discover something<br><span>that moves you.</span></h1>
+        <p class="hero-intro">Welcome to Relaxum. Explore a growing collection of digital music and books, prepared with care and coming soon.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#music">Explore music</a>
+          <a class="button button-light" href="#books">Browse books</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Relaxum artwork placeholder" role="img">
+        <span class="art-orbit orbit-one"></span>
+        <span class="art-orbit orbit-two"></span>
+        <span class="art-placeholder">Your Relaxum<br>artwork goes here</span>
+        <span class="art-sparkle sparkle-one">✦</span>
+        <span class="art-sparkle sparkle-two">✧</span>
+      </div>
+    </section>
+
+    <section class="intro-strip" aria-label="Store details">
+      <p><span class="dot"></span> Digital music and books</p>
+      <p>Made for listening, reading and recharging</p>
+      <p>Launching soon</p>
+    </section>
+
+    <section class="catalog-section" id="music">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Listen in</p>
+          <h2>Music</h2>
+          <p class="section-description">Songs and releases are being prepared. Check back soon to discover the collection.</p>
+        </div>
+        <span class="coming-badge">Coming soon</span>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="cover cover-music" role="img" aria-label="Placeholder for music cover artwork"><span>Music<br>artwork</span><i aria-hidden="true">♫</i></div>
+          <div class="product-info">
+            <p class="product-type">DIGITAL MUSIC</p>
+            <h3>Song or album title</h3>
+            <p>Artist name and a short description will appear here.</p>
+            <div class="product-bottom"><span class="price">Price to be announced</span><span class="button button-disabled" aria-disabled="true">Available soon</span></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="cover cover-music cover-music-alt" role="img" aria-label="Placeholder for music cover artwork"><span>Music<br>artwork</span><i aria-hidden="true">♪</i></div>
+          <div class="product-info">
+            <p class="product-type">DIGITAL MUSIC</p>
+            <h3>Song or album title</h3>
+            <p>Artist name and a short description will appear here.</p>
+            <div class="product-bottom"><span class="price">Price to be announced</span><span class="button button-disabled" aria-disabled="true">Available soon</span></div>
+          </div>
+        </article>
+        <article class="product-card product-card-note">
+          <div class="note-icon" aria-hidden="true">＋</div>
+          <h3>More music on the way</h3>
+          <p>New titles and listening previews will be added when ready.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="catalog-section books-section" id="books">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Turn a page</p>
+          <h2>Books</h2>
+          <p class="section-description">Digital books are in preparation. Titles, descriptions and covers will be added here.</p>
+        </div>
+        <span class="coming-badge">Coming soon</span>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="book-cover" role="img" aria-label="Placeholder for book cover"><span>Book<br>cover</span><b>RELAXUM</b></div>
+          <div class="product-info">
+            <p class="product-type">DIGITAL BOOK</p>
+            <h3>Book title</h3>
+            <p>Author name and a short description will appear here.</p>
+            <div class="product-bottom"><span class="price">Price to be announced</span><span class="button button-disabled" aria-disabled="true">Available soon</span></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="book-cover book-cover-alt" role="img" aria-label="Placeholder for book cover"><span>Book<br>cover</span><b>RELAXUM</b></div>
+          <div class="product-info">
+            <p class="product-type">DIGITAL BOOK</p>
+            <h3>Book title</h3>
+            <p>Author name and a short description will appear here.</p>
+            <div class="product-bottom"><span class="price">Price to be announced</span><span class="button button-disabled" aria-disabled="true">Available soon</span></div>
+          </div>
+        </article>
+        <article class="product-card product-card-note">
+          <div class="note-icon" aria-hidden="true">＋</div>
+          <h3>More books on the way</h3>
+          <p>Look out for new digital reads coming to Relaxum.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-mark" aria-hidden="true">R<span>.</span></div>
+      <div>
+        <p class="eyebrow">About Relaxum</p>
+        <h2>A place for the things<br>you love to discover.</h2>
+        <p>Relaxum is being prepared as a welcoming home for digital music and books. This first version is focused on the essentials; more experiences can come later.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <p class="eyebrow">Stay connected</p>
+      <h2>More to come.</h2>
+      <p>Contact details and store updates will be added here when they are ready.</p>
+      <span class="button button-disabled" aria-disabled="true">Updates coming soon</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#home">Relaxum<span>.</span></a>
+    <p>Digital music and books — coming soon.</p>
+    <small>© <span id="year">2026</span> Relaxum</small>
+  </footer>
+</body>
+</html>
