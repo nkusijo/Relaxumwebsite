@@ -1,17 +1,21 @@
 # Relaxum
 
-A responsive, single-page storefront for Relaxum's digital music and books. This first version uses placeholders for products, artwork, prices, contact details, and checkout; no purchases are enabled yet.
+A responsive, single-page storefront for Relaxum. The Music and Books collections use simple **coming-soon** panels until finalized titles, artwork, prices and digital files are available.
 
-## Pages and sections
+## Sections
 
-The storefront includes Home, Music, Books, About, and Contact sections. The Music and Books areas currently display sample placeholder cards only. They are not real listings, and the disabled availability labels do not accept orders or payments.
+- Home
+- Music — coming soon
+- Books — coming soon
+- About
+- Contact
+
+No product cards, checkout buttons, sample prices, or payment services are displayed.
 
 ## Before launch
 
-- Replace placeholder titles, descriptions, covers, and artwork with approved content.
-- Set prices and confirm the digital files are ready for delivery.
-- Choose and configure a payment and digital-delivery provider; then replace the disabled availability labels with real checkout links.
-- Add confirmed contact details and any required business, privacy, refund, and digital-product information.
-- Purchase/configure `www.relaxumu.com` and its DNS only when ready; until then the GitHub Pages address remains the live URL.
-
-The site is static HTML and CSS. It does not collect customer information or process payments.
+- Add the finalized music and book collections.
+- Set prices and prepare digital-file delivery.
+- Choose and configure an approved payment service.
+- Add confirmed contact details and required legal information.
+- Configure `www.relaxumu.com` after domain registration.
