@@ -14,6 +14,14 @@ if (registrationForm) {
     }
   };
 
+  const addHiddenField = (name, value) => {
+    const field = document.createElement('input');
+    field.type = 'hidden';
+    field.name = name;
+    field.value = value;
+    registrationForm.append(field);
+  };
+
   fetch(configUrl)
     .then((response) => {
       if (!response.ok) throw new Error('Form configuration could not be loaded.');
@@ -47,6 +55,18 @@ if (registrationForm) {
       registrationForm.action = endpointUrl.href;
       registrationForm.method = 'post';
       registrationForm.enctype = 'application/x-www-form-urlencoded';
+      addHiddenField('_next', new URL('academy-success.html', document.currentScript.src).href);
+
+      // Formspree's _gotcha honeypot helps filter automated submissions.
+      const honeypot = document.createElement('input');
+      honeypot.type = 'text';
+      honeypot.name = '_gotcha';
+      honeypot.tabIndex = -1;
+      honeypot.autocomplete = 'off';
+      honeypot.setAttribute('aria-hidden', 'true');
+      honeypot.style.cssText = 'position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden';
+      registrationForm.append(honeypot);
+
       registrationForm.querySelectorAll('input, select, textarea').forEach((field) => {
         field.disabled = false;
       });
