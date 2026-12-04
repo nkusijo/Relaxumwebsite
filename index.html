@@ -4,118 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1746a2">
-  <meta name="description" content="Relaxum — music and books, with digital and print editions in preparation.">
-  <title>Relaxum — Music & Books</title>
+  <meta name="description" content="Relaxum — music, books and learning opportunities.">
+  <title>Relaxum — Music, Books & Learning</title>
   <link rel="stylesheet" href="styles.css">
   <style>
-    .launch-prep { padding: 76px max(9vw,28px); background: #fff; }
-    .launch-prep-heading { max-width: 650px; margin: 0 auto 30px; text-align: center; }
-    .launch-prep-heading h2 { margin-bottom: 10px; font-size: clamp(28px,4vw,42px); }
-    .launch-prep-heading > p:last-child { color: #64718a; line-height: 1.7; }
-    .launch-list { max-width: 960px; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; list-style: none; }
-    .launch-item { min-height: 150px; padding: 22px; border: 1px solid #e6eaf2; border-radius: 13px; background: #f8faff; }
-    .launch-number { width: 30px; height: 30px; margin-bottom: 15px; display: grid; place-items: center; border-radius: 50%; background: #eaf0ff; color: #1746a2; font-size: 13px; font-weight: 700; }
-    .launch-item h3 { margin-bottom: 7px; font: 700 16px Manrope,Arial,sans-serif; }
-    .launch-item p { margin: 0; color: #64718a; font-size: 13px; line-height: 1.6; }
-    .distribution-note { max-width: 960px; margin: 22px auto 0; padding: 20px 22px; border-left: 3px solid #1746a2; border-radius: 0 10px 10px 0; background: #eef3ff; color: #53617a; font-size: 13px; line-height: 1.7; }
-    .distribution-note strong { color: #17243b; }
-    @media(max-width:760px) { .launch-prep { padding: 60px 24px; } .launch-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; } .launch-item { padding: 18px; } }
-    @media(max-width:460px) { .launch-list { grid-template-columns: 1fr; } .launch-item { min-height: 0; } }
+    .launch-prep { padding:76px max(9vw,28px); background:#fff }
+    .launch-prep-heading { max-width:650px; margin:0 auto 30px; text-align:center }
+    .launch-prep-heading h2 { margin-bottom:10px; font-size:clamp(28px,4vw,42px) }
+    .launch-prep-heading > p:last-child { color:#64718a; line-height:1.7 }
+    .launch-list { max-width:960px; margin:0 auto; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; list-style:none }
+    .launch-item { min-height:150px; padding:22px; border:1px solid #e6eaf2; border-radius:13px; background:#f8faff }
+    .launch-number { width:30px; height:30px; margin-bottom:15px; display:grid; place-items:center; border-radius:50%; background:#eaf0ff; color:#1746a2; font-size:13px; font-weight:700 }
+    .launch-item h3 { margin-bottom:7px; font:700 16px Manrope,Arial,sans-serif }
+    .launch-item p { margin:0; color:#64718a; font-size:13px; line-height:1.6 }
+    .distribution-note { max-width:960px; margin:22px auto 0; padding:20px 22px; border-left:3px solid #1746a2; border-radius:0 10px 10px 0; background:#eef3ff; color:#53617a; font-size:13px; line-height:1.7 }
+    .distribution-note strong { color:#17243b }
+    @media(max-width:760px) { .launch-prep { padding:60px 24px } .launch-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px } .launch-item { padding:18px } }
+    @media(max-width:460px) { .launch-list { grid-template-columns:1fr } .launch-item { min-height:0 } }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Relaxum home">
-      <span class="brand-mark" aria-hidden="true">R</span>
-      <span class="brand-name">Relaxum</span>
+    <a class="brand" href="index.html#home" aria-label="Relaxum home">
+      <span class="brand-mark" aria-hidden="true">R</span><span class="brand-name">Relaxum</span>
     </a>
     <nav aria-label="Main navigation">
-      <a href="#music">Music</a>
-      <a href="#books">Books</a>
-      <a href="#about">About</a>
-      <a class="nav-contact" href="#contact">Contact</a>
+      <a href="index.html#music">Music</a><a href="index.html#books">Books</a><a href="academy.html">Academy</a><a href="courses.html">Courses</a><a href="mentor.html">Mentor</a><a href="index.html#about">About</a><a class="nav-contact" href="index.html#contact">Contact</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">A little space for inspiration</p>
-        <h1>Discover something<br><span>that moves you.</span></h1>
-        <p class="hero-intro">Welcome to Relaxum. Explore a growing collection of music and books in digital and print formats, coming soon.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#music">Explore music</a>
-          <a class="button button-light" href="#books">Browse books</a>
-        </div>
-      </div>
-      <div class="hero-art" aria-label="Relaxum artwork placeholder" role="img">
-        <span class="art-orbit orbit-one"></span>
-        <span class="art-orbit orbit-two"></span>
-        <span class="art-placeholder">Relaxum</span>
-        <span class="art-sparkle sparkle-one">✦</span>
-        <span class="art-sparkle sparkle-two">✧</span>
-      </div>
+      <div class="hero-copy"><p class="eyebrow">A little space for inspiration</p><h1>Discover something<br><span>that moves you.</span></h1><p class="hero-intro">Welcome to Relaxum. Explore music and books, while Academy learning and mentoring opportunities prepare to grow.</p><div class="hero-actions"><a class="button button-primary" href="#music">Explore music</a><a class="button button-light" href="academy.html">Explore Academy</a></div></div>
+      <div class="hero-art" aria-label="Relaxum artwork" role="img"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-placeholder">Relaxum</span><span class="art-sparkle sparkle-one">✦</span><span class="art-sparkle sparkle-two">✧</span></div>
     </section>
 
-    <section class="intro-strip" aria-label="Store details">
-      <p><span class="dot"></span> Music and books</p>
-      <p>Digital editions and books in print</p>
-      <p>Launching soon</p>
-    </section>
+    <section class="intro-strip" aria-label="Relaxum categories"><p><span class="dot"></span> Music and books</p><p>Learning and mentoring</p><p>Launching soon</p></section>
 
-    <section class="coming-section" id="music">
-      <div class="coming-mark" aria-hidden="true">♫</div>
-      <p class="eyebrow">Music</p>
-      <h2>The music collection is coming soon.</h2>
-      <p>Music titles and artwork are being prepared for digital release.</p>
-    </section>
+    <section class="coming-section" id="music"><div class="coming-mark" aria-hidden="true">♫</div><p class="eyebrow">Music</p><h2>The music collection is coming soon.</h2><p>Music titles and artwork are being prepared for digital release.</p></section>
+    <section class="coming-section coming-section-light" id="books"><div class="coming-mark" aria-hidden="true">B</div><p class="eyebrow">Books</p><h2>The book collection is coming soon.</h2><p>Digital editions are planned, with printed copies available on client request.</p></section>
 
-    <section class="coming-section coming-section-light" id="books">
-      <div class="coming-mark" aria-hidden="true">B</div>
-      <p class="eyebrow">Books</p>
-      <h2>The book collection is coming soon.</h2>
-      <p>Digital editions are planned, with printed copies available on client request.</p>
-    </section>
+    <section class="launch-prep" aria-labelledby="launch-prep-title"><div class="launch-prep-heading"><p class="eyebrow">Launch preparation</p><h2 id="launch-prep-title">What we're getting ready</h2><p>The first launch is planned for digital music and both digital and print books. Details are still being finalized; nothing is available to buy yet.</p></div><ol class="launch-list"><li class="launch-item"><span class="launch-number">1</span><h3>Music titles and cover artwork</h3><p>Final song and album titles and approved cover artwork will be added here.</p></li><li class="launch-item"><span class="launch-number">2</span><h3>Book titles and cover artwork</h3><p>Final book titles and approved digital and print covers will be added here.</p></li><li class="launch-item"><span class="launch-number">3</span><h3>Digital file formats</h3><p>Formats for downloadable music and digital books are to be confirmed.</p></li><li class="launch-item"><span class="launch-number">4</span><h3>Sales countries and currencies</h3><p>Supported countries and accepted currencies are to be confirmed.</p></li><li class="launch-item"><span class="launch-number">5</span><h3>Payment and print-fulfillment providers</h3><p>Payment and printing arrangements for orders are to be confirmed.</p></li><li class="launch-item"><span class="launch-number">6</span><h3>Product prices and delivery terms</h3><p>Prices, digital delivery details and print delivery areas are to be confirmed.</p></li></ol><p class="distribution-note"><strong>Planned distribution:</strong> Relaxum may sell through this website and distribute releases through other platforms.</p></section>
 
-    <section class="launch-prep" aria-labelledby="launch-prep-title">
-      <div class="launch-prep-heading">
-        <p class="eyebrow">Launch preparation</p>
-        <h2 id="launch-prep-title">What we're getting ready</h2>
-        <p>The first launch is planned for digital music and both digital and print books. Details are still being finalized; nothing is available to buy yet.</p>
-      </div>
-      <ol class="launch-list">
-        <li class="launch-item"><span class="launch-number">1</span><h3>Music titles and cover artwork</h3><p>Placeholder — final song and album titles and approved cover artwork will be added here.</p></li>
-        <li class="launch-item"><span class="launch-number">2</span><h3>Book titles and cover artwork</h3><p>Placeholder — final book titles and approved digital and print covers will be added here.</p></li>
-        <li class="launch-item"><span class="launch-number">3</span><h3>Digital file formats</h3><p>Placeholder — formats for downloadable music and digital books are to be confirmed.</p></li>
-        <li class="launch-item"><span class="launch-number">4</span><h3>Sales countries and currencies</h3><p>Placeholder — supported countries and accepted currencies are to be confirmed.</p></li>
-        <li class="launch-item"><span class="launch-number">5</span><h3>Payment and print-fulfillment providers</h3><p>Placeholder — payment provider and printing and fulfillment arrangements for requested hard-copy books are to be confirmed.</p></li>
-        <li class="launch-item"><span class="launch-number">6</span><h3>Product prices and delivery terms</h3><p>Placeholder — prices, digital delivery details, and print delivery areas, timing, and terms will be confirmed before sales begin.</p></li>
-      </ol>
-      <p class="distribution-note"><strong>Planned distribution:</strong> Relaxum may sell through this website and distribute releases through other platforms, potentially including Amazon, TikTok, and Spotify, subject to each platform's availability, eligibility, and terms.</p>
-    </section>
+    <section class="about-section" id="about"><div class="about-mark" aria-hidden="true">R<span>.</span></div><div><p class="eyebrow">About Relaxum</p><h2>A place for the things<br>you love to discover.</h2><p>Relaxum is being prepared as a welcoming home for music and books, with digital editions and printed books available by request. Academy learning and mentoring are being developed alongside the collection.</p></div></section>
 
-    <section class="about-section" id="about">
-      <div class="about-mark" aria-hidden="true">R<span>.</span></div>
-      <div>
-        <p class="eyebrow">About Relaxum</p>
-        <h2>A place for the things<br>you love to discover.</h2>
-        <p>Relaxum is being prepared as a welcoming home for music and books, with digital editions and printed books available by request. The collection and distribution options will grow as they are confirmed.</p>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <p class="eyebrow">Stay connected</p>
-      <h2>More to come.</h2>
-      <p>Updates and contact details will be added when they are ready.</p>
-      <span class="button button-disabled" aria-disabled="true">Updates coming soon</span>
-    </section>
+    <section class="contact-section" id="contact"><p class="eyebrow">Stay connected</p><h2>More to come.</h2><p>Updates and contact details will be added when they are ready.</p><span class="button button-disabled" aria-disabled="true">Updates coming soon</span></section>
   </main>
 
-  <footer class="site-footer">
-    <a class="footer-brand" href="#home">Relaxum<span>.</span></a>
-    <p>Music and books — coming soon.</p>
-    <small>© <span id="year">2026</span> Relaxum</small>
-  </footer>
+  <footer class="site-footer"><a class="footer-brand" href="index.html#home">Relaxum<span>.</span></a><nav class="footer-nav" aria-label="Footer navigation"><a href="academy.html">Academy</a><a href="courses.html">Courses</a><a href="mentor.html">Mentor</a></nav><p>Music, books and learning — coming soon.</p><small>© <span id="year">2026</span> Relaxum</small></footer>
+  <script src="app.js"></script>
 </body>
 </html>
