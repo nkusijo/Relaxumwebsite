@@ -1,11 +1,19 @@
+const scriptUrl = document.currentScript?.src || new URL('app.js', document.baseURI).href;
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
+
+// Keep every Academy learning-area card explicit about its preview status.
+document.querySelectorAll('.topic-status').forEach((status) => {
+  status.textContent = 'Preview · Not open yet';
+});
 
 const registrationForm = document.querySelector('.registration-form');
 if (registrationForm) {
   const notice = registrationForm.querySelector('.registration-notice');
   const submitButton = registrationForm.querySelector('.registration-submit');
-  const configUrl = new URL('academy-form-config.json', document.currentScript.src);
+  const registrationIntro = document.querySelector('.registration-heading > p:last-child');
+  const registrationCaption = document.getElementById('registration-caption');
+  const configUrl = new URL('academy-form-config.json', scriptUrl);
 
   const setNotice = (message) => {
     if (notice) {
@@ -55,7 +63,7 @@ if (registrationForm) {
       registrationForm.action = endpointUrl.href;
       registrationForm.method = 'post';
       registrationForm.enctype = 'application/x-www-form-urlencoded';
-      addHiddenField('_next', new URL('academy-success.html', document.currentScript.src).href);
+      addHiddenField('_next', new URL('academy-success.html', scriptUrl).href);
 
       // Formspree's _gotcha honeypot helps filter automated submissions.
       const honeypot = document.createElement('input');
@@ -81,9 +89,15 @@ if (registrationForm) {
         submitButton.type = 'submit';
         submitButton.textContent = 'Send registration interest';
       }
-      setNotice('Your registration details will be sent securely to the configured form service.');
+      if (registrationIntro) {
+        registrationIntro.textContent = 'This preview form is connected to the Academy interest service. Share your interests to let us know what you would like to learn.';
+      }
+      if (registrationCaption) {
+        registrationCaption.textContent = 'Submitting sends the details you enter to Relaxum’s configured form service. You can review your information before sending.';
+      }
+      setNotice('The form service is configured. Your details will be sent securely when you submit.');
     })
     .catch(() => {
-      setNotice('Registration is not active yet. No information is being sent or stored.');
+      setNotice('Registration is not active right now. The preview form is unavailable, and no information has been sent.');
     });
 }
