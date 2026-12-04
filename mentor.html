@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1746a2">
+  <meta name="description" content="Apply to become a mentor with Relaxum Academy.">
+  <title>Become a Mentor — Relaxum Academy</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .mentor-page{min-height:480px;padding:82px max(9vw,28px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:6vw;background:linear-gradient(120deg,#f8faff 0%,#eef3ff 100%)}
+    .mentor-copy{max-width:620px}.mentor-copy h1{margin-bottom:18px;font-size:clamp(42px,5.3vw,68px);line-height:1.08}.mentor-copy h1 span{color:var(--blue)}
+    .mentor-copy>p:not(.eyebrow){max-width:520px;color:var(--muted);font-size:17px;line-height:1.75}.mentor-status{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 14px;border:1px solid #dce4f6;border-radius:999px;background:#fff;color:var(--blue);font-size:13px;font-weight:700}.mentor-status::before{content:'';width:7px;height:7px;border-radius:50%;background:#54b58a}
+    .mentor-art{min-height:340px;max-width:450px;width:100%;justify-self:center;display:grid;place-items:center;border-radius:48% 52% 43% 57%/54% 43% 57% 46%;background:linear-gradient(135deg,#cbd9ff,#1746a2);color:#fff;font:800 34px Manrope,sans-serif}
+    .mentor-info{max-width:1100px;margin:0 auto;padding:76px max(9vw,28px)}.mentor-info h2{font-size:clamp(30px,4vw,44px);text-align:center}.mentor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}.mentor-card{min-height:180px;padding:24px;border:1px solid var(--line);border-radius:16px;background:#f8faff}.mentor-card h3{margin-bottom:9px;font:800 18px Manrope,sans-serif}.mentor-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+    .mentor-application{padding:76px max(9vw,28px);background:#f8faff}.application-inner{max-width:760px;margin:0 auto}.application-heading{text-align:center;margin-bottom:30px}.application-heading h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}.application-heading p:last-child{color:var(--muted);line-height:1.7}
+    .application-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:30px;border:1px solid var(--line);border-radius:18px;background:#fff}.form-field{display:flex;flex-direction:column;gap:8px}.form-field-full{grid-column:1/-1}.form-field label{font-size:14px;font-weight:700;color:var(--ink)}.form-field label span{color:var(--muted);font-weight:400}.form-field input,.form-field select,.form-field textarea{width:100%;padding:12px 14px;border:1px solid #dce2ed;border-radius:9px;background:#fff;color:var(--ink);font:inherit}.form-field textarea{min-height:110px;resize:vertical}.application-notice{grid-column:1/-1;margin:0;padding:13px 15px;border-radius:9px;background:#eef3ff;color:#53617a;font-size:13px;line-height:1.65}.application-submit{grid-column:1/-1;justify-self:start;padding:12px 20px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 14px inherit}.application-submit:disabled{background:#dce4f6;color:#53617a;cursor:not-allowed}
+    @media(max-width:760px){.mentor-page{grid-template-columns:1fr;padding:60px 24px}.mentor-art{min-height:280px}.mentor-grid{grid-template-columns:1fr}.mentor-info,.mentor-application{padding:60px 24px}.application-form{grid-template-columns:1fr;padding:22px}.form-field-full,.application-notice,.application-submit{grid-column:1}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Relaxum home"><span class="brand-mark" aria-hidden="true">R</span><span class="brand-name">Relaxum</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#music">Music</a><a href="index.html#books">Books</a><a href="academy.html">Academy</a><a href="index.html#about">About</a><a class="nav-contact" href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="mentor-page">
+      <div class="mentor-copy"><p class="eyebrow">Relaxum Mentoring</p><h1>Share experience.<br><span>Help others grow.</span></h1><p>Become part of a welcoming mentoring community that supports emerging talent, practical learning and personal growth.</p><span class="mentor-status">Mentor applications in preparation</span></div>
+      <div class="mentor-art" role="img" aria-label="Mentor artwork">MENTOR</div>
+    </section>
+
+    <section class="mentor-info">
+      <p class="eyebrow" style="text-align:center">Mentoring with Relaxum</p>
+      <h2>What mentors may offer</h2>
+      <div class="mentor-grid">
+        <article class="mentor-card"><h3>Guidance</h3><p>Help learners understand career choices, professional expectations and personal development.</p></article>
+        <article class="mentor-card"><h3>Experience</h3><p>Share practical knowledge, useful perspectives and lessons gained in your field.</p></article>
+        <article class="mentor-card"><h3>Encouragement</h3><p>Support emerging talent with constructive feedback, confidence and clear next steps.</p></article>
+      </div>
+    </section>
+
+    <section class="mentor-application" aria-labelledby="mentor-title">
+      <div class="application-inner">
+        <div class="application-heading"><p class="eyebrow">Mentor application</p><h2 id="mentor-title">Tell us about yourself</h2><p>This separate application will be reviewed when mentor registrations are ready.</p></div>
+        <form class="application-form" aria-describedby="application-note">
+          <div class="form-field"><label for="mentor-name">Full name</label><input id="mentor-name" name="name" type="text" autocomplete="name" placeholder="Your name" disabled></div>
+          <div class="form-field"><label for="mentor-email">Email address</label><input id="mentor-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" disabled></div>
+          <div class="form-field"><label for="mentor-location">Location</label><input id="mentor-location" name="location" type="text" autocomplete="address-level2" placeholder="City or country" disabled></div>
+          <div class="form-field"><label for="mentor-expertise">Area of expertise</label><input id="mentor-expertise" name="expertise" type="text" placeholder="Your professional field" disabled></div>
+          <div class="form-field"><label for="mentor-experience">Mentoring experience</label><select id="mentor-experience" name="experience" disabled><option value="">Choose an option</option><option>Experienced mentor</option><option>Some mentoring experience</option><option>New to mentoring</option></select></div>
+          <div class="form-field"><label for="mentor-timezone">Time zone</label><input id="mentor-timezone" name="timezone" type="text" placeholder="For example: GMT or UTC+1" disabled></div>
+          <div class="form-field form-field-full"><label for="mentor-experience-details">Your experience <span>(brief summary)</span></label><textarea id="mentor-experience-details" name="experience_details" placeholder="Describe your experience and the people or subjects you can support" disabled></textarea></div>
+          <div class="form-field form-field-full"><label for="mentor-motivations">Why would you like to mentor?</label><textarea id="mentor-motivations" name="motivation" placeholder="Tell us what motivates you" disabled></textarea></div>
+          <p class="application-notice" id="application-note">The mentor application is currently a preview. It is not connected to a submission service, and no information can be sent or stored.</p>
+          <button class="application-submit" type="button" disabled>Application opening soon</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">Relaxum<span>.</span></a><p>Music, books, and learning — coming soon.</p><small>© <span id="year">2026</span> Relaxum</small>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
