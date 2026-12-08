@@ -4,23 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1746a2">
-  <meta name="description" content="Relaxum — music, books and learning opportunities.">
+  <meta name="description" content="Relaxum — music, books, learning and upcoming YouTube programmes.">
   <title>Relaxum — Music, Books & Learning</title>
   <link rel="stylesheet" href="styles.css">
   <style>
-    .launch-prep { padding:76px max(9vw,28px); background:#fff }
-    .launch-prep-heading { max-width:650px; margin:0 auto 30px; text-align:center }
-    .launch-prep-heading h2 { margin-bottom:10px; font-size:clamp(28px,4vw,42px) }
-    .launch-prep-heading > p:last-child { color:#64718a; line-height:1.7 }
-    .launch-list { max-width:960px; margin:0 auto; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; list-style:none }
-    .launch-item { min-height:150px; padding:22px; border:1px solid #e6eaf2; border-radius:13px; background:#f8faff }
-    .launch-number { width:30px; height:30px; margin-bottom:15px; display:grid; place-items:center; border-radius:50%; background:#eaf0ff; color:#1746a2; font-size:13px; font-weight:700 }
-    .launch-item h3 { margin-bottom:7px; font:700 16px Manrope,Arial,sans-serif }
-    .launch-item p { margin:0; color:#64718a; font-size:13px; line-height:1.6 }
-    .distribution-note { max-width:960px; margin:22px auto 0; padding:20px 22px; border-left:3px solid #1746a2; border-radius:0 10px 10px 0; background:#eef3ff; color:#53617a; font-size:13px; line-height:1.7 }
-    .distribution-note strong { color:#17243b }
-    @media(max-width:760px) { .launch-prep { padding:60px 24px } .launch-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px } .launch-item { padding:18px } }
-    @media(max-width:460px) { .launch-list { grid-template-columns:1fr } .launch-item { min-height:0 } }
+    .news-section,.programmes-section{padding:76px max(9vw,28px)}
+    .section-heading{max-width:680px;margin:0 auto 34px;text-align:center}
+    .section-heading h2{margin-bottom:10px;font-size:clamp(30px,4vw,44px)}
+    .section-heading>p:last-child{color:var(--muted);line-height:1.7}
+    .demo-label{display:inline-flex;margin-left:8px;padding:4px 8px;border-radius:999px;background:#dfe8ff;color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;vertical-align:middle}
+    .news-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .news-card,.programme-card{padding:24px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .news-card time,.programme-card time{display:block;margin-bottom:12px;color:var(--blue);font-size:12px;font-weight:700}
+    .news-card h3,.programme-card h3{margin-bottom:10px;font-size:19px}
+    .news-card p,.programme-card p{color:var(--muted);line-height:1.65}
+    .news-card a,.programme-link{display:inline-flex;margin-top:8px;color:var(--blue);font-size:13px;font-weight:800}
+    .programmes-section{background:#f8faff}
+    .programme-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .programme-card{border-top:4px solid var(--blue)}
+    .programme-tag{display:inline-block;margin-bottom:12px;padding:6px 9px;border-radius:999px;background:#eef3ff;color:var(--blue);font-size:11px;font-weight:800}
+    .programme-link-preview{color:#64718a;cursor:default}
+    @media(max-width:900px){.news-grid,.programme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){.news-section,.programmes-section{padding:58px 24px}.news-grid,.programme-grid{grid-template-columns:1fr}.news-card,.programme-card{padding:21px}}
   </style>
 </head>
 <body>
@@ -30,29 +35,126 @@
       <span class="brand-mark" aria-hidden="true">R</span><span class="brand-name">Relaxum</span>
     </a>
     <nav aria-label="Main navigation">
-      <a href="index.html#music">Music</a><a href="index.html#books">Books</a><a href="academy.html">Academy</a><a href="courses.html">Courses</a><a href="mentor.html">Mentor</a><a href="index.html#about">About</a><a class="nav-contact" href="index.html#contact">Contact</a>
+      <a href="#news">News</a><a href="#programmes">YouTube</a><a href="index.html#music">Music</a><a href="index.html#books">Books</a><a href="academy.html">Academy</a><a href="courses.html">Courses</a><a href="mentor.html" class="nav-contact">Mentor</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero" id="home">
-      <div class="hero-copy"><p class="eyebrow">A little space for inspiration</p><h1>Discover something<br><span>that moves you.</span></h1><p class="hero-intro">Welcome to Relaxum. Explore music and books, while Academy learning and mentoring opportunities prepare to grow.</p><div class="hero-actions"><a class="button button-primary" href="#music">Explore music</a><a class="button button-light" href="academy.html">Explore Academy</a></div></div>
-      <div class="hero-art" aria-label="Relaxum artwork" role="img"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-placeholder">Relaxum</span><span class="art-sparkle sparkle-one">✦</span><span class="art-sparkle sparkle-two">✧</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow">A little space for inspiration</p>
+        <h1>Discover something<br><span>that moves you.</span></h1>
+        <p class="hero-intro">Welcome to Relaxum. Explore our news, planned YouTube programmes, music, books and learning opportunities.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#news">Read news</a>
+          <a class="button button-secondary" href="#programmes">View programmes</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Relaxum artwork" role="img">
+        <span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-placeholder">Relaxum</span>
+      </div>
     </section>
 
-    <section class="intro-strip" aria-label="Relaxum categories"><p><span class="dot"></span> Music and books</p><p>Learning and mentoring</p><p>Launching soon</p></section>
+    <section class="intro-strip" aria-label="Relaxum categories">
+      <p><span class="dot"></span> News and programmes</p><p>Music and books</p><p>Learning and mentoring</p>
+    </section>
 
-    <section class="coming-section" id="music"><div class="coming-mark" aria-hidden="true">♫</div><p class="eyebrow">Music</p><h2>The music collection is coming soon.</h2><p>Music titles and artwork are being prepared for digital release.</p></section>
-    <section class="coming-section coming-section-light" id="books"><div class="coming-mark" aria-hidden="true">B</div><p class="eyebrow">Books</p><h2>The book collection is coming soon.</h2><p>Digital editions are planned, with printed copies available on client request.</p></section>
+    <section class="news-section" id="news" aria-labelledby="news-title">
+      <div class="section-heading">
+        <p class="eyebrow">News and updates <span class="demo-label">Sample</span></p>
+        <h2 id="news-title">What is happening at Relaxum</h2>
+        <p>Relaxum news will appear here in an easy-to-read feed. Each story will show a date, a short introduction and a link to the full story.</p>
+      </div>
+      <div class="news-grid">
+        <article class="news-card" id="news-update-1">
+          <time datetime="2026-12-12">12 December 2026</time>
+          <h3>Relaxum prepares for its next chapter</h3>
+          <p>This is a sample update showing how Relaxum news could introduce a new project, idea or community activity in a clear and welcoming way.</p>
+          <a href="#news-update-1">Continue reading →</a>
+        </article>
+        <article class="news-card" id="news-update-2">
+          <time datetime="2026-12-18">18 December 2026</time>
+          <h3>A new music and learning collection is being planned</h3>
+          <p>This example highlights the kind of short announcement that will help visitors quickly understand an upcoming theme, release or learning opportunity.</p>
+          <a href="#news-update-2">Continue reading →</a>
+        </article>
+        <article class="news-card" id="news-update-3">
+          <time datetime="2027-01-08">8 January 2027</time>
+          <h3>Relaxum Academy programme plans take shape</h3>
+          <p>This sample feed item shows how Academy developments can be shared before registration opens, while still keeping the status clear and honest.</p>
+          <a href="#news-update-3">Continue reading →</a>
+        </article>
+      </div>
+    </section>
 
-    <section class="launch-prep" aria-labelledby="launch-prep-title"><div class="launch-prep-heading"><p class="eyebrow">Launch preparation</p><h2 id="launch-prep-title">What we're getting ready</h2><p>The first launch is planned for digital music and both digital and print books. Details are still being finalized; nothing is available to buy yet.</p></div><ol class="launch-list"><li class="launch-item"><span class="launch-number">1</span><h3>Music titles and cover artwork</h3><p>Final song and album titles and approved cover artwork will be added here.</p></li><li class="launch-item"><span class="launch-number">2</span><h3>Book titles and cover artwork</h3><p>Final book titles and approved digital and print covers will be added here.</p></li><li class="launch-item"><span class="launch-number">3</span><h3>Digital file formats</h3><p>Formats for downloadable music and digital books are to be confirmed.</p></li><li class="launch-item"><span class="launch-number">4</span><h3>Sales countries and currencies</h3><p>Supported countries and accepted currencies are to be confirmed.</p></li><li class="launch-item"><span class="launch-number">5</span><h3>Payment and print-fulfillment providers</h3><p>Payment and printing arrangements for orders are to be confirmed.</p></li><li class="launch-item"><span class="launch-number">6</span><h3>Product prices and delivery terms</h3><p>Prices, digital delivery details and print delivery areas are to be confirmed.</p></li></ol><p class="distribution-note"><strong>Planned distribution:</strong> Relaxum may sell through this website and distribute releases through other platforms.</p></section>
+    <section class="programmes-section" id="programmes" aria-labelledby="programmes-title">
+      <div class="section-heading">
+        <p class="eyebrow">YouTube programmes <span class="demo-label">Sample schedule</span></p>
+        <h2 id="programmes-title">Upcoming activities</h2>
+        <p>These examples show how confirmed broadcasts and Relaxum activities will appear with their date, format and status.</p>
+      </div>
+      <div class="programme-grid">
+        <article class="programme-card">
+          <span class="programme-tag">Programme preview</span>
+          <time datetime="2027-01-15T18:00:00Z">15 January 2027 · 6:00 PM UTC</time>
+          <h3>Discover Relaxum</h3>
+          <p>An introductory conversation about music, books, creativity and learning opportunities.</p>
+          <span class="programme-link programme-link-preview">YouTube link will appear here</span>
+        </article>
+        <article class="programme-card">
+          <span class="programme-tag">Creative session</span>
+          <time datetime="2027-01-22T18:00:00Z">22 January 2027 · 6:00 PM UTC</time>
+          <h3>Creative Ideas Live</h3>
+          <p>A sample live programme featuring practical ways to develop ideas and share creative work.</p>
+          <span class="programme-link programme-link-preview">YouTube link will appear here</span>
+        </article>
+        <article class="programme-card">
+          <span class="programme-tag">Academy conversation</span>
+          <time datetime="2027-02-05T18:00:00Z">5 February 2027 · 6:00 PM UTC</time>
+          <h3>Learning with Purpose</h3>
+          <p>A sample discussion about setting useful goals and choosing learning paths with purpose.</p>
+          <span class="programme-link programme-link-preview">YouTube link will appear here</span>
+        </article>
+      </div>
+    </section>
 
-    <section class="about-section" id="about"><div class="about-mark" aria-hidden="true">R<span>.</span></div><div><p class="eyebrow">About Relaxum</p><h2>A place for the things<br>you love to discover.</h2><p>Relaxum is being prepared as a welcoming home for music and books, with digital editions and printed books available by request. Academy learning and mentoring are being developed alongside the collection.</p></div></section>
+    <section class="coming-section" id="music">
+      <div class="coming-mark" aria-hidden="true">♫</div><p class="eyebrow">Music</p>
+      <h2>The music collection is coming soon.</h2>
+      <p>Music titles, cover artwork and release details will be added after they are confirmed.</p>
+    </section>
 
-    <section class="contact-section" id="contact"><p class="eyebrow">Stay connected</p><h2>More to come.</h2><p>Updates and contact details will be added when they are ready.</p><span class="button button-disabled" aria-disabled="true">Updates coming soon</span></section>
+    <section class="coming-section coming-section-light" id="books">
+      <div class="coming-mark" aria-hidden="true">B</div><p class="eyebrow">Books</p>
+      <h2>The book collection is coming soon.</h2>
+      <p>Digital and print editions will be listed after the titles and formats are confirmed.</p>
+    </section>
+
+    <section class="launch-prep" aria-labelledby="launch-prep-title">
+      <div class="launch-prep-heading"><p class="eyebrow">Launch preparation</p><h2 id="launch-prep-title">What we're getting ready</h2><p>Relaxum is still preparing these areas for a more complete public launch.</p></div>
+      <ol class="launch-list">
+        <li class="launch-item"><span class="launch-number">01</span><h3>Music titles</h3><p>Final song and album titles with approved artwork.</p></li>
+        <li class="launch-item"><span class="launch-number">02</span><h3>Book titles</h3><p>Confirmed digital and print editions.</p></li>
+        <li class="launch-item"><span class="launch-number">03</span><h3>Academy programmes</h3><p>Course formats, mentors and schedules.</p></li>
+      </ol>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-mark" aria-hidden="true">R<span>.</span></div>
+      <div><p class="eyebrow">About Relaxum</p><h2>A place for the things<br>you love to discover.</h2><p>Relaxum brings music, books, learning and inspiring conversations into one developing community.</p></div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <p class="eyebrow">Stay connected</p><h2>More to come.</h2><p>Confirmed public contact details and programme information will be added when they are ready.</p>
+    </section>
   </main>
 
-  <footer class="site-footer"><a class="footer-brand" href="index.html#home">Relaxum<span>.</span></a><nav class="footer-nav" aria-label="Footer navigation"><a href="academy.html">Academy</a><a href="courses.html">Courses</a><a href="mentor.html">Mentor</a></nav><p>Music, books and learning — coming soon.</p><small>© <span id="year">2026</span> Relaxum</small></footer>
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html#home">Relaxum<span>.</span></a>
+    <nav class="footer-nav" aria-label="Footer navigation"><a href="academy.html">Academy</a><a href="courses.html">Courses</a><a href="mentor.html">Mentor</a></nav>
+    <p>Music, books, and learning — coming soon.</p>
+    <small>© <span id="year">2026</span> Relaxum</small>
+  </footer>
   <script src="app.js"></script>
 </body>
 </html>
