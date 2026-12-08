@@ -20,12 +20,13 @@
     .news-card p,.programme-card p{color:var(--muted);line-height:1.65}
     .news-card a,.programme-link{display:inline-flex;margin-top:8px;color:var(--blue);font-size:13px;font-weight:800}
     .programmes-section{background:#f8faff}
-    .programme-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .programme-card{border-top:4px solid var(--blue)}
+    .programme-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:18px}
+    .programme-card{border-top:4px solid var(--blue);max-width:760px;width:100%;margin:0 auto}
     .programme-tag{display:inline-block;margin-bottom:12px;padding:6px 9px;border-radius:999px;background:#eef3ff;color:var(--blue);font-size:11px;font-weight:800}
     .programme-link-preview{color:#64718a;cursor:default}
-    @media(max-width:900px){.news-grid,.programme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:620px){.news-section,.programmes-section{padding:58px 24px}.news-grid,.programme-grid{grid-template-columns:1fr}.news-card,.programme-card{padding:21px}}
+    .programme-comment-note{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    @media(max-width:900px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){.news-section,.programmes-section{padding:58px 24px}.news-grid{grid-template-columns:1fr}.news-card,.programme-card{padding:21px}}
   </style>
 </head>
 <body>
@@ -89,31 +90,18 @@
 
     <section class="programmes-section" id="programmes" aria-labelledby="programmes-title">
       <div class="section-heading">
-        <p class="eyebrow">YouTube programmes <span class="demo-label">Sample schedule</span></p>
-        <h2 id="programmes-title">Upcoming activities</h2>
-        <p>These examples show how confirmed broadcasts and Relaxum activities will appear with their date, format and status.</p>
+        <p class="eyebrow">YouTube programmes</p>
+        <h2 id="programmes-title">Upcoming programme</h2>
+        <p>The schedule below shows the confirmed event details. The YouTube watch and comment link will be added when the event video is published.</p>
       </div>
       <div class="programme-grid">
         <article class="programme-card">
-          <span class="programme-tag">Programme preview</span>
-          <time datetime="2027-01-15T18:00:00Z">15 January 2027 · 6:00 PM UTC</time>
-          <h3>Discover Relaxum</h3>
-          <p>An introductory conversation about music, books, creativity and learning opportunities.</p>
-          <span class="programme-link programme-link-preview">YouTube link will appear here</span>
-        </article>
-        <article class="programme-card">
-          <span class="programme-tag">Creative session</span>
-          <time datetime="2027-01-22T18:00:00Z">22 January 2027 · 6:00 PM UTC</time>
-          <h3>Creative Ideas Live</h3>
-          <p>A sample live programme featuring practical ways to develop ideas and share creative work.</p>
-          <span class="programme-link programme-link-preview">YouTube link will appear here</span>
-        </article>
-        <article class="programme-card">
-          <span class="programme-tag">Academy conversation</span>
-          <time datetime="2027-02-05T18:00:00Z">5 February 2027 · 6:00 PM UTC</time>
-          <h3>Learning with Purpose</h3>
-          <p>A sample discussion about setting useful goals and choosing learning paths with purpose.</p>
-          <span class="programme-link programme-link-preview">YouTube link will appear here</span>
+          <span class="programme-tag">Confirmed event</span>
+          <time datetime="2027-02-12T17:00:00+01:00">12 February 2027 · 5:00 PM Oslo time (CET, UTC+1)</time>
+          <h3>Joseph Nkusi is launching a new website</h3>
+          <p>Join the launch programme for a first look at the new website and its purpose.</p>
+          <span class="programme-link programme-link-preview">YouTube link coming soon</span>
+          <p class="programme-comment-note"><strong>Comments:</strong> Once the YouTube video is published, viewers will be able to watch the programme and post comments beneath the video.</p>
         </article>
       </div>
     </section>
