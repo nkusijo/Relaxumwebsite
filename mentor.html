@@ -4,21 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1746a2">
-  <meta name="description" content="Learn about the Relaxum Mentor programme and preview the mentor application.">
+  <meta name="description" content="Apply to become a mentor with Relaxum Academy.">
   <title>Become a Mentor — Relaxum Academy</title>
   <link rel="stylesheet" href="styles.css">
   <style>
-    .mentor-page{min-height:480px;padding:76px max(9vw,28px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:6vw;background:linear-gradient(120deg,#f8faff 0%,#eef3ff 100%)}
-    .mentor-copy{max-width:640px}.mentor-copy h1{margin-bottom:18px;font-size:clamp(40px,5.2vw,66px);line-height:1.08}.mentor-copy h1 span{color:var(--blue)}.mentor-copy>p:not(.eyebrow){max-width:540px;color:var(--muted);font-size:17px;line-height:1.75}
-    .mentor-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.mentor-action{min-height:46px;padding:12px 19px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}.mentor-action-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px #1746a226}.mentor-action-secondary{border:1px solid #cbd6ec;background:#fff;color:var(--blue)}.mentor-action:hover{transform:translateY(-2px);box-shadow:0 10px 24px #1746a21c}.mentor-action:focus-visible{outline:3px solid #1746a266;outline-offset:3px}
-    .mentor-status{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 13px;border:1px solid #dce4f6;border-radius:999px;background:#fff;color:var(--blue);font-size:12px;font-weight:800}.mentor-status::before{content:'';width:7px;height:7px;border-radius:50%;background:#e5a331}
-    .mentor-art{position:relative;min-height:320px;max-width:430px;width:100%;justify-self:center;display:grid;place-items:center;border-radius:48% 52% 43% 57%/54% 43% 57% 46%;background:linear-gradient(135deg,#cbd9ff,#1746a2);color:#fff;font:800 32px Manrope,sans-serif}.mentor-art::before,.mentor-art::after{content:'';position:absolute;border-radius:50%;border:1px solid #ffffff85}.mentor-art::before{width:260px;height:260px}.mentor-art::after{width:170px;height:170px;border-color:#ffffff60}.mentor-art span{position:relative;z-index:1}
-    .mentor-info{padding:72px max(9vw,28px);background:#fff}.mentor-heading{max-width:700px;margin:0 auto 34px;text-align:center}.mentor-heading h2{margin-bottom:12px;font-size:clamp(30px,4vw,44px)}.mentor-heading p{color:var(--muted);line-height:1.7}.mentor-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.mentor-card{min-height:210px;padding:24px;border:1px solid var(--line);border-radius:16px;background:#f8faff;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.mentor-card:hover{transform:translateY(-3px);box-shadow:0 14px 35px #1746a214;border-color:#ccd8f4}.mentor-number{width:38px;height:38px;margin-bottom:18px;display:grid;place-items:center;border-radius:12px;background:var(--blue-soft);color:var(--blue);font-weight:800}.mentor-card h3{margin:0 0 8px;font:800 18px Manrope,sans-serif}.mentor-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
-    .mentor-application{padding:72px max(9vw,28px);background:#f8faff}.application-inner{max-width:760px;margin:0 auto}.application-heading{text-align:center;margin-bottom:30px}.application-heading h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}.application-heading p:last-child{color:var(--muted);line-height:1.7}.application-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:30px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 12px 35px #1746a20b}.form-field{display:flex;flex-direction:column;gap:8px}.form-field-full{grid-column:1/-1}.form-field label{font-size:14px;font-weight:700;color:var(--ink)}.form-field label span{color:var(--muted);font-weight:400}.form-field input,.form-field select,.form-field textarea{width:100%;padding:12px 14px;border:1px solid #dce2ed;border-radius:9px;background:#fff;color:var(--ink);font:inherit}.form-field textarea{min-height:110px;resize:vertical}.application-notice{grid-column:1/-1;margin:0;padding:13px 15px;border-radius:9px;background:#eef3ff;color:#53617a;font-size:13px;line-height:1.65}.application-submit{grid-column:1/-1;justify-self:start;padding:12px 20px;border:0;border-radius:999px;background:#dce4f6;color:#53617a;font:700 14px inherit}.application-submit:disabled{cursor:not-allowed}
-    @media(max-width:900px){.mentor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:760px){.mentor-page{grid-template-columns:1fr;padding:58px 24px;gap:32px}.mentor-art{min-height:260px;max-width:370px}.mentor-info,.mentor-application{padding:58px 24px}.application-form{padding:22px}.site-header nav{flex-wrap:wrap;justify-content:center;gap:10px 16px}}
-    @media(max-width:520px){.mentor-grid,.application-form{grid-template-columns:1fr}.form-field-full,.application-notice,.application-submit{grid-column:1}.mentor-card{min-height:0;padding:21px}.mentor-actions{flex-direction:column}.mentor-action{width:100%}.mentor-art{min-height:220px}.mentor-art::before{width:210px;height:210px}.mentor-art::after{width:145px;height:145px}}
-    @media(prefers-reduced-motion:reduce){.mentor-card,.mentor-action{transition:none}.mentor-card:hover,.mentor-action:hover{transform:none}}
+    .mentor-page{min-height:480px;padding:64px max(9vw,28px);background:linear-gradient(120deg,#f8faff 0%,#eef3ff 100%)}
+    .mentor-inner{max-width:760px;margin:0 auto}.mentor-heading{text-align:center;margin-bottom:30px}.mentor-heading h1{font-size:clamp(36px,5vw,56px);line-height:1.1}.mentor-heading>p:last-child{max-width:620px;margin:0 auto;color:var(--muted);line-height:1.7}
+    .application-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:30px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 12px 35px #1746a20b}
+    .form-field{min-width:0}.form-field-full{grid-column:1/-1}.form-field label{display:block;margin-bottom:7px;font-size:13px;font-weight:700}.form-field input,.form-field select,.form-field textarea{width:100%;min-height:46px;padding:12px;border:1px solid #dce4f6;border-radius:8px;background:#fff;color:inherit;font:inherit}.form-field textarea{min-height:120px;resize:vertical}.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:3px solid #1746a233;border-color:#1746a2}
+    .application-notice{grid-column:1/-1;margin:0;color:var(--muted);font-size:13px;line-height:1.6}.application-submit{grid-column:1/-1;min-height:48px;padding:12px 20px;border:0;border-radius:8px;background:#1746a2;color:#fff;font:inherit;font-weight:700;cursor:pointer}.application-submit:hover{background:#12377f}
+    @media(max-width:600px){.mentor-page{padding:48px 20px}.application-form{grid-template-columns:1fr;padding:22px}.form-field-full,.application-notice,.application-submit{grid-column:1}}
   </style>
 </head>
 <body>
@@ -26,44 +21,34 @@
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Relaxum home"><span class="brand-mark" aria-hidden="true">R</span><span class="brand-name">Relaxum</span></a>
     <nav aria-label="Main navigation">
-      <a href="index.html#music">Music</a><a href="index.html#books">Books</a><a href="academy.html">Academy</a><a href="courses.html">Courses</a><a href="mentor.html" aria-current="page">Mentor</a><a href="index.html#about">About</a><a class="nav-contact" href="index.html#contact">Contact</a>
+      <a href="index.html#music">Music</a><a href="index.html#books">Books</a><a href="academy.html">Academy</a><a href="courses.html">Courses</a><a href="mentor.html" aria-current="page">Mentor</a><a href="index.html#about">About</a>
     </nav>
   </header>
-
   <main id="main">
     <section class="mentor-page" aria-labelledby="mentor-title">
-      <div class="mentor-copy"><p class="eyebrow">Relaxum Academy · Mentoring</p><h1 id="mentor-title">Share experience.<br><span>Help others grow.</span></h1><p>Join a developing mentoring community where practical guidance, honest perspective and encouragement help learners take their next step with confidence.</p><div class="mentor-actions"><a class="mentor-action mentor-action-primary" href="#mentor-benefits">How mentorship works <span aria-hidden="true">→</span></a><a class="mentor-action mentor-action-secondary" href="#mentor-application">Preview the application</a></div><span class="mentor-status">Applications are not open yet</span></div>
-      <div class="mentor-art" role="img" aria-label="Relaxum Mentor artwork"><span>MENTOR</span></div>
-    </section>
-
-    <section class="mentor-info" id="mentor-benefits" aria-labelledby="mentor-benefits-title">
-      <div class="mentor-heading"><p class="eyebrow">Mentoring with purpose</p><h2 id="mentor-benefits-title">What mentors may offer</h2><p>Mentoring is about practical support, shared experience and constructive conversations that help learners move forward.</p></div>
-      <div class="mentor-grid">
-        <article class="mentor-card"><span class="mentor-number">01</span><h3>Guidance</h3><p>Help learners understand career choices, professional expectations and personal development.</p></article>
-        <article class="mentor-card"><span class="mentor-number">02</span><h3>Experience</h3><p>Share practical knowledge, useful perspectives and lessons gained in your field.</p></article>
-        <article class="mentor-card"><span class="mentor-number">03</span><h3>Encouragement</h3><p>Support emerging talent with constructive feedback, confidence and clear next steps.</p></article>
-      </div>
-    </section>
-
-    <section class="mentor-application" id="mentor-application" aria-labelledby="mentor-application-title">
-      <div class="application-inner">
-        <div class="application-heading"><p class="eyebrow">Mentor application</p><h2 id="mentor-application-title">Tell us about yourself</h2><p>Mentor registration is not active yet. This preview shows the information that may be requested when applications open.</p></div>
-        <form class="application-form" aria-describedby="application-note">
-          <div class="form-field"><label for="mentor-name">Full name</label><input id="mentor-name" name="name" type="text" autocomplete="name" placeholder="Your name" disabled></div>
-          <div class="form-field"><label for="mentor-email">Email address</label><input id="mentor-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" disabled></div>
-          <div class="form-field"><label for="mentor-location">Location</label><input id="mentor-location" name="location" type="text" autocomplete="address-level2" placeholder="City or country" disabled></div>
-          <div class="form-field"><label for="mentor-expertise">Area of expertise</label><input id="mentor-expertise" name="expertise" type="text" placeholder="Your professional field" disabled></div>
-          <div class="form-field"><label for="mentor-experience">Mentoring experience</label><select id="mentor-experience" name="experience" disabled><option value="">Choose an option</option><option>New mentor</option><option>Some experience</option><option>Experienced mentor</option></select></div>
-          <div class="form-field"><label for="mentor-timezone">Time zone</label><input id="mentor-timezone" name="timezone" type="text" placeholder="For example: GMT or UTC+1" disabled></div>
-          <div class="form-field form-field-full"><label for="mentor-experience-details">Your experience <span>(brief summary)</span></label><textarea id="mentor-experience-details" name="experience-details" placeholder="Share a short summary of your professional experience" disabled></textarea></div>
-          <div class="form-field form-field-full"><label for="mentor-motivations">Why would you like to mentor?</label><textarea id="mentor-motivations" name="motivation" placeholder="Tell us what you would bring to the programme" disabled></textarea></div>
-          <p class="application-notice" id="application-note">The mentor application is currently a preview. It is not connected to a submission service, and no information can be sent or stored.</p>
-          <button class="application-submit" type="button" disabled>Application opening soon</button>
+      <div class="mentor-inner">
+        <div class="mentor-heading">
+          <p class="eyebrow">Relaxum Academy · Mentoring</p>
+          <h1 id="mentor-title">Share experience. Help others grow.</h1>
+          <p>Tell us about your background and how you would like to support learners. Submit the application and the Relaxum team will follow up.</p>
+        </div>
+        <form class="application-form" action="https://formspree.io/f/myejkwne" method="POST">
+          <input type="hidden" name="_subject" value="Relaxum Academy mentor application">
+          <input type="hidden" name="_next" value="academy-success.html">
+          <div class="form-field"><label for="mentor-name">Full name *</label><input id="mentor-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="form-field"><label for="mentor-email">Email address *</label><input id="mentor-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="form-field"><label for="mentor-location">Location</label><input id="mentor-location" name="location" type="text" autocomplete="address-level2" placeholder="City or country"></div>
+          <div class="form-field"><label for="mentor-expertise">Area of expertise *</label><input id="mentor-expertise" name="expertise" type="text" placeholder="Your professional field" required></div>
+          <div class="form-field"><label for="mentor-experience">Mentoring experience *</label><select id="mentor-experience" name="mentoring_experience" required><option value="" selected disabled>Choose an option</option><option value="New to mentoring">New to mentoring</option><option value="Some experience">Some experience</option><option value="Experienced mentor">Experienced mentor</option></select></div>
+          <div class="form-field"><label for="mentor-timezone">Time zone</label><input id="mentor-timezone" name="timezone" type="text" placeholder="For example: GMT or UTC+1"></div>
+          <div class="form-field form-field-full"><label for="mentor-experience-details">Your experience *</label><textarea id="mentor-experience-details" name="experience_details" placeholder="Briefly describe your relevant experience and qualifications." required></textarea></div>
+          <div class="form-field form-field-full"><label for="mentor-motivations">Why would you like to mentor? *</label><textarea id="mentor-motivations" name="motivation" placeholder="Tell us what you hope to contribute." required></textarea></div>
+          <p class="application-notice">Fields marked * are required. Your application will be sent securely through Formspree.</p>
+          <button class="application-submit" type="submit">Send mentor application</button>
         </form>
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
     <a class="footer-brand" href="index.html">Relaxum<span>.</span></a><p>Music, books, and learning — coming soon.</p><small>© <span id="year">2026</span> Relaxum</small>
   </footer>
