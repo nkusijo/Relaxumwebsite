@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1746a2">
+  <meta name="description" content="Discover Showcase, the Relaxum Academy place for talents to present videos, audio, articles and examples of their abilities.">
+  <title>Showcase — Relaxum Academy</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .showcase-page{min-height:430px;padding:76px max(9vw,28px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:6vw;background:linear-gradient(120deg,#f8faff 0%,#eef3ff 100%)}
+    .showcase-copy{max-width:620px}.showcase-copy h1{margin-bottom:18px;font-size:clamp(40px,5.2vw,66px);line-height:1.08}.showcase-copy h1 span{color:var(--blue)}.showcase-copy>p:not(.eyebrow){max-width:540px;color:var(--muted);font-size:17px;line-height:1.75}
+    .showcase-art{position:relative;min-height:310px;max-width:420px;width:100%;justify-self:center;display:grid;place-items:center;border-radius:48% 52% 43% 57%/54% 43% 57% 46%;background:linear-gradient(145deg,#1746a2,#5e83d6);box-shadow:0 24px 70px #1746a229}.showcase-art span{color:#fff;font-size:clamp(22px,3vw,38px);font-weight:900;letter-spacing:4px}
+    .showcase-catalog{padding:72px max(9vw,28px);background:#fff}.catalog-heading{max-width:700px;margin:0 auto 34px;text-align:center}.catalog-heading h2{margin-bottom:12px;font-size:clamp(30px,4vw,44px)}.catalog-heading>p:last-child{color:var(--muted);line-height:1.7}
+    .showcase-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.showcase-card{min-height:190px;padding:24px;border:1px solid var(--line);border-radius:14px;background:#fff}.showcase-card h3{margin:12px 0 8px;font-size:20px}.showcase-card p{color:var(--muted);line-height:1.65}.showcase-number{display:grid;width:38px;height:38px;place-items:center;border-radius:50%;background:#eef3ff;color:var(--blue);font-size:12px;font-weight:800}.showcase-status{display:inline-flex;margin-top:12px;padding:6px 9px;border-radius:999px;background:#eef3ff;color:var(--blue);font-size:11px;font-weight:800}
+    .showcase-next{max-width:1100px;margin:28px auto 0;padding:20px 22px;border-left:3px solid var(--blue);border-radius:0 10px 10px 0;background:#eef3ff;color:#53617a;line-height:1.7}.showcase-actions{display:flex;gap:12px;margin-top:20px}.showcase-action{min-height:44px;padding:11px 18px;display:inline-flex;align-items:center;border:1px solid var(--blue);border-radius:999px;color:var(--blue);font-size:13px;font-weight:800}.showcase-action-primary{background:var(--blue);color:#fff}
+    @media(max-width:900px){.showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.showcase-page{grid-template-columns:1fr;padding:58px 24px;gap:32px}.showcase-art{min-height:250px}.showcase-catalog{padding:58px 24px}.showcase-actions{flex-direction:column}.showcase-action{justify-content:center}}@media(max-width:520px){.showcase-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><a class="brand" href="index.html" aria-label="Relaxum home"><span class="brand-mark" aria-hidden="true">R</span><span class="brand-name">Relaxum</span></a><nav aria-label="Main navigation"><a href="index.html#music">Music</a><a href="index.html#books">Books</a><a href="academy.html">Academy</a><a href="courses.html">Courses</a><a href="mentor.html">Mentor</a><a href="showcase.html" aria-current="page">Showcase</a><a href="index.html#contact">Contact</a></nav></header>
+  <main id="main">
+    <section class="showcase-page" aria-labelledby="showcase-title"><div class="showcase-copy"><p class="eyebrow">Relaxum Academy · Showcase</p><h1 id="showcase-title">Share what you can do.<br><span>Let talent be seen.</span></h1><p>Showcase is the place for talents to present videos, audio recordings, written articles, demonstrations and examples of real abilities.</p><div class="showcase-actions"><a class="showcase-action showcase-action-primary" href="#showcase-catalog">Explore categories</a><a class="showcase-action" href="academy.html">Visit Academy</a></div></div><div class="showcase-art" role="img" aria-label="Relaxum Showcase artwork"><span>SHOWCASE</span></div></section>
+    <section class="showcase-catalog" id="showcase-catalog" aria-labelledby="showcase-catalog-title">
+      <div class="catalog-heading"><p class="eyebrow">One space for many abilities</p><h2 id="showcase-catalog-title">Showcase categories</h2><p>These areas bring together people with skills, knowledge or experience worth sharing with visitors.</p></div>
+      <div class="showcase-grid">
+        <article class="showcase-card"><span class="showcase-number">01</span><h3>New Talents</h3><p>Emerging creators, artists and ambitious learners can present their work.</p><span class="showcase-status">Presentation area</span></article>
+        <article class="showcase-card"><span class="showcase-number">02</span><h3>Celebrity</h3><p>Share stories, interviews and perspectives about achievement and public life.</p><span class="showcase-status">Presentation area</span></article>
+        <article class="showcase-card"><span class="showcase-number">03</span><h3>Culinary</h3><p>Demonstrate cooking skills, recipes and food knowledge through video or writing.</p><span class="showcase-status">Presentation area</span></article>
+        <article class="showcase-card"><span class="showcase-number">04</span><h3>Health</h3><p>Present clearly sourced information, demonstrations and wellbeing experience.</p><span class="showcase-status">Presentation area</span></article>
+        <article class="showcase-card"><span class="showcase-number">05</span><h3>Nutrition</h3><p>Share balanced food knowledge, practical choices and educational material.</p><span class="showcase-status">Presentation area</span></article>
+        <article class="showcase-card"><span class="showcase-number">06</span><h3>Law</h3><p>Explain legal concepts and practical responsibilities through accessible articles.</p><span class="showcase-status">Presentation area</span></article>
+        <article class="showcase-card"><span class="showcase-number">07</span><h3>Comedy</h3><p>Showcase performance, storytelling, timing and original entertainment.</p><span class="showcase-status">Presentation area</span></article>
+        <article class="showcase-card"><span class="showcase-number">08</span><h3>Democracy</h3><p>Present informed perspectives on civic participation and democratic institutions.</p><span class="showcase-status">Presentation area</span></article>
+        <article class="showcase-card"><span class="showcase-number">09</span><h3>Human Rights</h3><p>Share work focused on dignity, equality, rights and responsibility.</p><span class="showcase-status">Presentation area</span></article>
+      </div>
+      <p class="showcase-next"><strong>Submission update:</strong> Submission forms and publishing rules will be added when the Showcase programme is ready. Accepted work should follow accuracy, consent and respectful-content standards.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="index.html">Relaxum<span>.</span></a><p>Music, books, and learning — coming soon.</p><small>© <span id="year">2026</span> Relaxum</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
