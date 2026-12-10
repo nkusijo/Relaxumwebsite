@@ -1,0 +1,99 @@
+/* RELAXUM full-audit visual and resilience improvements */
+:root {
+  --audit-focus: #91abe8;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { min-width: 280px; overflow-x: hidden; }
+
+img, video, canvas, svg { max-width: 100%; }
+img { object-fit: cover; }
+
+:focus-visible {
+  outline: 3px solid var(--audit-focus);
+  outline-offset: 3px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.site-header nav a[aria-current="page"] { color: var(--blue); }
+
+main { min-width: 0; }
+section, article, form { min-width: 0; }
+
+.honeypot {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+.registration-notice[data-state="active"] { color: #1746a2; }
+.registration-notice[data-state="inactive"] { color: #64718a; }
+.registration-notice[data-state="error"] { color: #9b2c2c; }
+
+.application-submit:disabled,
+.registration-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    position: relative;
+  }
+
+  .site-header nav {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .site-header nav a {
+    flex: 0 0 auto;
+  }
+
+  .hero-art,
+  .academy-art,
+  .courses-art,
+  .mentor-page,
+  .academy-page,
+  .courses-page {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-name { white-space: nowrap; }
+
+  .hero-actions,
+  .academy-actions,
+  .course-actions {
+    width: 100%;
+  }
+
+  .hero-actions .button,
+  .academy-actions a,
+  .course-actions a {
+    width: 100%;
+  }
+
+  .news-grid,
+  .programme-grid,
+  .topic-grid,
+  .course-grid,
+  .launch-list {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
