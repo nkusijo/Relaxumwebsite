@@ -5,7 +5,8 @@ stageStyles.forEach((fileName) => {
   if (!document.querySelector(`link[data-relaxum-style="${fileName}"]`)) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = new URL(fileName, scriptUrl).href;
+    const version = fileName === 'homepage-layout.css' ? '?v=20261210-2' : '';
+    link.href = new URL(`${fileName}${version}`, scriptUrl).href;
     link.dataset.relaxumStyle = fileName;
     document.head.append(link);
   }
@@ -15,7 +16,8 @@ const stageScripts = ['collections.js', 'form-audit.js', 'music-section.js', 'li
 stageScripts.forEach((fileName) => {
   if (!document.querySelector(`script[data-relaxum-script="${fileName}"]`)) {
     const script = document.createElement('script');
-    script.src = new URL(fileName, scriptUrl).href;
+    const version = fileName === 'homepage-layout.js' ? '?v=20261210-2' : '';
+    script.src = new URL(`${fileName}${version}`, scriptUrl).href;
     script.defer = true;
     script.dataset.relaxumScript = fileName;
     document.head.append(script);

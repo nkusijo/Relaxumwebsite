@@ -21,7 +21,7 @@
     const searchForm = document.createElement('form');
     searchForm.className = 'site-search';
     searchForm.setAttribute('role', 'search');
-    searchForm.innerHTML = '<label class="visually-hidden" for="relaxum-search">Search Relaxum</label><input id="relaxum-search" type="search" placeholder="Search or research…" autocomplete="off"><button type="submit" aria-label="Search">⌕</button><div class="site-search-results" role="status" aria-live="polite" hidden></div>'; 
+    searchForm.innerHTML = '<label class="visually-hidden" for="relaxum-search">Search Relaxum</label><input id="relaxum-search" type="search" placeholder="Search or research…" autocomplete="off"><button type="submit" aria-label="Search">⌕</button><div class="site-search-results" role="status" aria-live="polite" hidden></div>';
     tools.append(searchForm);
     const languageSwitcher = nav.querySelector('.language-switcher');
     if (languageSwitcher) tools.append(languageSwitcher);
@@ -66,7 +66,11 @@
   const main = document.querySelector('main#main');
   if (!main || !/^(?:index\.html)?$/i.test(window.location.pathname.split('/').pop() || 'index.html')) return;
   document.body.classList.add('relaxum-home');
-  if (main.querySelector('.relaxum-home-grid')) return;
+  if (main.querySelector('.relaxum-home-grid')) {
+    const existingPanel = main.querySelector('.imigongo-panel');
+    if (existingPanel) existingPanel.replaceChildren();
+    return;
+  }
 
   const layout = document.createElement('div');
   layout.className = 'relaxum-home-grid';
@@ -74,7 +78,7 @@
   leftRail.className = 'home-app-rail';
   leftRail.setAttribute('aria-label', 'Relaxum app links');
   leftRail.innerHTML = `
-    <div class="imigongo-panel" aria-label="Relaxum geometric panel" role="img"></div>
+    <div class="imigongo-panel" role="img" aria-label="Decorative geometric pattern"></div>
     <div class="app-rail-content"><p class="rail-eyebrow">Explore Relaxum</p><h2>Apps & sections</h2>
       <a class="app-shortcut" href="#programmes"><span aria-hidden="true">▶</span><span>YouTube</span></a>
       <a class="app-shortcut" href="#music"><span aria-hidden="true">♫</span><span>Music</span></a>
@@ -99,10 +103,10 @@
   feeds.className = 'news-feeds-section';
   feeds.setAttribute('aria-labelledby', 'news-feeds-title');
   feeds.innerHTML = `
-    <div class="news-feeds-heading"><p class="rail-eyebrow">News from around the world and home</p><h2 id="news-feeds-title">News Feeds</h2><p>International and Rwanda national updates will be presented here.</p></div>
+    <div class="news-feeds-heading"><p class="rail-eyebrow">News from around the world and home</p><h2 id="news-feeds-title">News Feeds</h2><p>International and national updates will be presented here.</p></div>
     <div class="news-feeds-grid">
       <article class="news-feed-card"><span class="feed-label">International</span><h3>World News</h3><p>A dedicated space for international headlines. A trusted RSS/feed source still needs to be selected and connected.</p><a href="https://www.bbc.com/news/world" target="_blank" rel="noopener noreferrer">Visit BBC World News <span aria-hidden="true">↗</span></a></article>
-      <article class="news-feed-card"><span class="feed-label">Rwanda</span><h3>National News</h3><p>A dedicated space for news from Rwanda. The preferred national news feed source still needs to be selected and connected.</p><a href="https://www.rba.co.rw/" target="_blank" rel="noopener noreferrer">Visit Rwanda Broadcasting Agency <span aria-hidden="true">↗</span></a></article>
+      <article class="news-feed-card"><span class="feed-label">National</span><h3>National News</h3><p>A dedicated space for national headlines. The preferred news source still needs to be selected and connected.</p><a href="https://www.rba.co.rw/" target="_blank" rel="noopener noreferrer">Visit Rwanda Broadcasting Agency <span aria-hidden="true">↗</span></a></article>
     </div>
     <p class="news-feed-note">These are source links, not live embedded feeds yet. Live headlines can be added after confirming the feed sources and their terms.</p>`;
   content.append(feeds);
