@@ -1,84 +1,120 @@
 const scriptUrl = document.currentScript?.src || new URL('app.js', document.baseURI).href;
 
-// Stage 1: shared navigation and layout audit styles.
-const auditStyles = ['improvements.css', 'navigation-audit.css'];
-auditStyles.forEach((fileName) => {
-  if (!document.querySelector(`link[data-relaxum-audit="${fileName}"]`)) {
-    const styleLink = document.createElement('link');
-    styleLink.rel = 'stylesheet';
-    styleLink.href = new URL(fileName, scriptUrl).href;
-    styleLink.dataset.relaxumAudit = fileName;
-    document.head.append(styleLink);
+// Stage 4 SEO enhancements.
+const stageStyles = ['improvements.css', 'navigation-audit.css', 'collections.css', 'form-audit.css'];
+stageStyles.forEach((fileName) => {
+  if (!document.querySelector(`link[data-relaxum-style="${fileName}"]`)) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = new URL(fileName, scriptUrl).href;
+    link.dataset.relaxumStyle = fileName;
+    document.head.append(link);
   }
 });
+
+const stageScripts = ['collections.js', 'form-audit.js'];
+stageScripts.forEach((fileName) => {
+  if (!document.querySelector(`script[data-relaxum-script="${fileName}"]`)) {
+    const script = document.createElement('script');
+    script.src = new URL(fileName, scriptUrl).href;
+    script.defer = true;
+    script.dataset.relaxumScript = fileName;
+    document.head.append(script);
+  }
+});
+
+const canonicalUrl = new URL(window.location.pathname, 'https://nkusijo.github.io/Relaxumwebsite/').href;
+let canonical = document.querySelector('link[rel="canonical"]');
+if (!canonical) {
+  canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  document.head.append(canonical);
+}
+canonical.href = canonicalUrl;
+
+const addMeta = (attributes) => {
+  const key = attributes.property ? 'property' : 'name';
+  const value = attributes.property || attributes.name;
+  let meta = document.querySelector(`meta[${key}="${value}"]`);
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute(key, value);
+    document.head.append(meta);
+  }
+  meta.content = attributes.content;
+};
+
+const pageTitle = document.title || 'Relaxum — Music, Books & Learning';
+const pageDescription = document.querySelector('meta[name="description"]')?.content ||
+  'Relaxum brings music, books, learning and upcoming YouTube programmes together.';
+
+addMeta({ name: 'robots', content: 'index, follow, max-image-preview:large' });
+addMeta({ property: 'og:type', content: 'website' });
+addMeta({ property: 'og:site_name', content: 'Relaxum' });
+addMeta({ property: 'og:title', content: pageTitle });
+addMeta({ property: 'og:description', content: pageDescription });
+addMeta({ property: 'og:url', content: canonicalUrl });
+addMeta({ name: 'twitter:card', content: 'summary' });
+addMeta({ name: 'twitter:title', content: pageTitle });
+addMeta({ name: 'twitter:description', content: pageDescription });
+
+if (/academy-success\.html$/i.test(window.location.pathname)) {
+  addMeta({ name: 'robots', content: 'noindex, follow' });
+}
+
+// Organization structured data for the public website.
+if (!document.querySelector('script[data-relaxum-seo="organization"]')) {
+  const organization = document.createElement('script');
+  organization.type = 'application/ld+json';
+  organization.dataset.relaxumSeo = 'organization';
+  organization.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Relaxum',
+    url: 'https://nkusijo.github.io/Relaxumwebsite/',
+    description: 'Music, books, learning and mentoring resources.'
+  });
+  document.head.append(organization);
+}
 
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
-// Keep search and social metadata consistent with the real hosting location.
-try {
-  const canonicalUrl = new URL(window.location.pathname, 'https://nkusijo.github.io/Relaxumwebsite/').href;
-  let canonical = document.querySelector('link[rel="canonical"]');
-  if (!canonical) {
-    canonical = document.createElement('link');
-    canonical.rel = 'canonical';
-    document.head.append(canonical);
-  }
-  canonical.href = canonicalUrl;
-
-  if (/academy-success\.html$/i.test(window.location.pathname)) {
-    const robots = document.querySelector('meta[name="robots"]') || document.createElement('meta');
-    robots.name = 'robots';
-    robots.content = 'noindex, follow';
-    if (!robots.isConnected) document.head.append(robots);
-  }
-} catch (_error) {
-  // Metadata enhancement is optional; the rest of the site should remain usable.
+// Accessible skip-link and current-navigation state.
+if (!document.querySelector('.skip-link')) {
+  const skip = document.createElement('a');
+  skip.className = 'skip-link';
+  skip.href = '#main';
+  skip.textContent = 'Skip to content';
+  document.body.prepend(skip);
 }
 
-// Improve keyboard visibility and mark the current page in navigation.
 const currentPath = window.location.pathname.split('/').pop() || 'index.html';
 document.querySelectorAll('.site-header nav a').forEach((link) => {
-  const linkPath = link.getAttribute('href')?.split('#')[0].split('/').pop();
+  const href = link.getAttribute('href') || '';
+  const linkPath = href.split('#')[0].split('/').pop();
   if (linkPath && linkPath.toLowerCase() === currentPath.toLowerCase()) {
     link.setAttribute('aria-current', 'page');
   }
 });
 
-// Add native image-loading optimizations where useful.
 document.querySelectorAll('img').forEach((image) => {
   if (!image.hasAttribute('loading')) image.loading = 'lazy';
   if (!image.hasAttribute('decoding')) image.decoding = 'async';
 });
 
-// Keep every Academy learning-area card explicit about its preview status.
-document.querySelectorAll('.topic-status').forEach((status) => {
-  status.textContent = 'Preview · Not open yet';
-});
-
+// Academy form handling.
 const registrationForm = document.querySelector('.registration-form');
 if (registrationForm) {
   const notice = registrationForm.querySelector('.registration-notice');
   const submitButton = registrationForm.querySelector('.registration-submit');
-  const registrationIntro = document.querySelector('.registration-heading > p:last-child');
-  const registrationCaption = document.getElementById('registration-caption');
   const configUrl = new URL('academy-form-config.json', scriptUrl);
 
-  const setNotice = (message, state = '') => {
+  const setNotice = (message) => {
     if (notice) {
       notice.textContent = message;
       notice.setAttribute('aria-live', 'polite');
-      notice.dataset.state = state;
     }
-  };
-
-  const addHiddenField = (name, value) => {
-    if (registrationForm.querySelector(`[name="${name}"]`)) return;
-    const field = document.createElement('input');
-    field.type = 'hidden';
-    field.name = name;
-    field.value = value;
-    registrationForm.append(field);
   };
 
   fetch(configUrl)
@@ -87,94 +123,41 @@ if (registrationForm) {
       return response.json();
     })
     .then((config) => {
-      const endpoint = typeof config.academyFormEndpoint === 'string'
-        ? config.academyFormEndpoint.trim()
-        : '';
+      let endpoint;
+      try { endpoint = new URL(config.academyFormEndpoint); } catch { return; }
+      if (endpoint.protocol !== 'https:' && endpoint.protocol !== 'http:') return;
 
-      if (!endpoint) {
-        setNotice('Registration is not active yet. No information is being sent or stored.', 'inactive');
-        return;
-      }
-
-      let endpointUrl;
-      try {
-        endpointUrl = new URL(endpoint);
-      } catch {
-        setNotice('Registration is unavailable: the configured form endpoint is invalid.', 'error');
-        return;
-      }
-
-      const isLocalHttp = endpointUrl.protocol === 'http:' &&
-        ['localhost', '127.0.0.1', '[::1]'].includes(endpointUrl.hostname);
-      if (endpointUrl.protocol !== 'https:' && !isLocalHttp) {
-        setNotice('Registration is unavailable: the form endpoint must use HTTPS.', 'error');
-        return;
-      }
-
-      registrationForm.action = endpointUrl.href;
+      registrationForm.action = endpoint.href;
       registrationForm.method = 'post';
       registrationForm.enctype = 'application/x-www-form-urlencoded';
-      addHiddenField('_subject', 'Relaxum Academy — Student registration');
-      addHiddenField('_next', new URL('academy-success.html', scriptUrl).href);
 
-      const honeypot = document.createElement('input');
-      honeypot.type = 'text';
-      honeypot.name = '_gotcha';
-      honeypot.tabIndex = -1;
-      honeypot.autocomplete = 'off';
-      honeypot.setAttribute('aria-hidden', 'true');
-      honeypot.className = 'honeypot';
-      registrationForm.append(honeypot);
+      ['_subject', '_next'].forEach((name) => {
+        if (!registrationForm.querySelector(`[name="${name}"]`)) {
+          const field = document.createElement('input');
+          field.type = 'hidden';
+          field.name = name;
+          field.value = name === '_subject'
+            ? 'Relaxum Academy — Student registration'
+            : new URL('academy-success.html', scriptUrl).href;
+          registrationForm.append(field);
+        }
+      });
 
       registrationForm.querySelectorAll('input, select, textarea').forEach((field) => {
-        if (field.name !== '_gotcha') field.disabled = false;
+        if (field.type !== 'hidden') field.disabled = false;
       });
-      const nameField = registrationForm.querySelector('[name="name"]');
-      const emailField = registrationForm.querySelector('[name="email"]');
-      const topicField = registrationForm.querySelector('[name="topic"]');
-      if (nameField) nameField.required = true;
-      if (emailField) emailField.required = true;
-      if (topicField) topicField.required = true;
+      ['name', 'email', 'topic'].forEach((name) => {
+        const field = registrationForm.querySelector(`[name="${name}"]`);
+        if (field) field.required = true;
+      });
       if (submitButton) {
         submitButton.disabled = false;
         submitButton.type = 'submit';
         submitButton.textContent = 'Send registration interest';
       }
-      if (registrationIntro) {
-        registrationIntro.textContent = 'This preview form is connected to the Academy interest service. Share your interests to let us know what you would like to learn.';
-      }
-      if (registrationCaption) {
-        registrationCaption.textContent = 'Submitting sends the details you enter to Relaxum’s configured form service. You can review your information before sending.';
-      }
-      setNotice('The form service is configured. Your details will be sent securely when you submit.', 'active');
+      setNotice('The form service is configured. Your details will be sent securely when you submit.');
     })
     .catch(() => {
-      setNotice('Registration is not active right now. The preview form is unavailable, and no information has been sent.', 'inactive');
+      setNotice('Registration is not active right now. The preview form is unavailable, and no information has been sent.');
     });
 }
-
-// Protect application forms from accidental submission before JavaScript-enhanced pages load.
-document.querySelectorAll('form.application-form').forEach((form) => {
-  form.setAttribute('accept-charset', 'UTF-8');
-  form.querySelectorAll('input, select, textarea').forEach((field) => {
-    if (!field.classList.contains('honeypot') && field.type !== 'hidden') {
-      field.setAttribute('aria-required', field.required ? 'true' : 'false');
-    }
-  });
-
-  form.addEventListener('submit', () => {
-    const button = form.querySelector('button[type="submit"]');
-    if (button) {
-      button.disabled = true;
-      button.textContent = 'Sending…';
-    }
-  });
-});
-
-// Make external links easier to identify without breaking relative site links.
-document.querySelectorAll('a[href^="http"]').forEach((link) => {
-  if (!link.href.startsWith('https://nkusijo.github.io/Relaxumwebsite')) {
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-  }
-});
