@@ -1,11 +1,16 @@
 const scriptUrl = document.currentScript?.src || new URL('app.js', document.baseURI).href;
 
-// Shared site polish and defensive behavior.
-const styleLink = document.createElement('link');
-styleLink.rel = 'stylesheet';
-styleLink.href = new URL('improvements.css', scriptUrl).href;
-styleLink.dataset.relaxumAudit = 'true';
-document.head.append(styleLink);
+// Stage 1: shared navigation and layout audit styles.
+const auditStyles = ['improvements.css', 'navigation-audit.css'];
+auditStyles.forEach((fileName) => {
+  if (!document.querySelector(`link[data-relaxum-audit="${fileName}"]`)) {
+    const styleLink = document.createElement('link');
+    styleLink.rel = 'stylesheet';
+    styleLink.href = new URL(fileName, scriptUrl).href;
+    styleLink.dataset.relaxumAudit = fileName;
+    document.head.append(styleLink);
+  }
+});
 
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
@@ -22,10 +27,10 @@ try {
   canonical.href = canonicalUrl;
 
   if (/academy-success\.html$/i.test(window.location.pathname)) {
-    const robots = document.createElement('meta');
+    const robots = document.querySelector('meta[name="robots"]') || document.createElement('meta');
     robots.name = 'robots';
     robots.content = 'noindex, follow';
-    document.head.append(robots);
+    if (!robots.isConnected) document.head.append(robots);
   }
 } catch (_error) {
   // Metadata enhancement is optional; the rest of the site should remain usable.
