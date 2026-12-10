@@ -1,0 +1,20 @@
+/* Chronological update 1/5: navigation and layout baseline */
+.site-header nav a { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .site-header { box-shadow: 0 8px 24px rgba(23, 36, 59, 0.05); }
+  .site-header nav {
+    padding: 4px 2px 8px;
+    overscroll-behavior-inline: contain;
+  }
+  .site-header nav a { border-radius: 999px; }
+  .site-header nav a[aria-current="page"] {
+    background: #eef3ff;
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 460px) {
+  .brand { gap: 8px; }
+  .brand-name { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+}
