@@ -1,6 +1,6 @@
 const scriptUrl = document.currentScript?.src || new URL('app.js', document.baseURI).href;
 
-const stageStyles = ['improvements.css', 'navigation-audit.css', 'collections.css', 'form-audit.css', 'music-section.css', 'academy-navigation.css'];
+const stageStyles = ['improvements.css', 'navigation-audit.css', 'collections.css', 'form-audit.css', 'music-section.css', 'academy-navigation.css', 'language-switcher.css'];
 stageStyles.forEach((fileName) => {
   if (!document.querySelector(`link[data-relaxum-style="${fileName}"]`)) {
     const link = document.createElement('link');
@@ -95,69 +95,32 @@ document.querySelectorAll('.site-header nav a').forEach((link) => {
   }
 });
 
-// Keep Academy as the parent navigation item; Courses and Showcase are its subsections.
+// Add a compact language selector to the header. GTranslate provides a free test widget.
 const primaryNav = document.querySelector('.site-header nav');
-if (primaryNav && !primaryNav.querySelector('.academy-nav-group')) {
-  const links = Array.from(primaryNav.querySelectorAll('a'));
-  const fileNameFor = (link) => (link?.getAttribute('href') || '').split('#')[0].split('/').pop().toLowerCase();
-  const academyLink = links.find((link) => fileNameFor(link) === 'academy.html');
+if (primaryNav && !document.querySelector('.language-switcher')) {
+  const switcher = document.createElement('div');
+  switcher.className = 'language-switcher';
+  switcher.setAttribute('aria-label', 'Choose website language');
 
-  if (academyLink) {
-    const courseLink = links.find((link) => fileNameFor(link) === 'courses.html');
-    const showcaseLink = links.find((link) => fileNameFor(link) === 'showcase.html');
-    const group = document.createElement('div');
-    group.className = 'academy-nav-group';
-    const toggle = document.createElement('button');
-    toggle.className = 'academy-nav-toggle';
-    toggle.type = 'button';
-    toggle.setAttribute('aria-label', 'Open Academy submenu');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.innerHTML = '<span aria-hidden="true">⌄</span>';
-    const submenu = document.createElement('div');
-    submenu.className = 'academy-submenu';
-    submenu.id = 'academy-submenu';
-    submenu.hidden = true;
+  const wrapper = document.createElement('div');
+  wrapper.className = 'gtranslate_wrapper';
+  switcher.append(wrapper);
+  primaryNav.append(switcher);
 
-    const addSubmenuLink = (existingLink, label, href) => {
-      const link = existingLink || document.createElement('a');
-      link.textContent = label;
-      link.href = href;
-      link.removeAttribute('aria-current');
-      if (currentPath.toLowerCase() === href.toLowerCase()) link.setAttribute('aria-current', 'page');
-      submenu.append(link);
-      if (existingLink) existingLink.remove();
-    };
+  window.gtranslateSettings = {
+    default_language: 'en',
+    languages: ['en', 'fr', 'de', 'es', 'it', 'pt', 'no', 'sv', 'sw'],
+    wrapper_selector: '.gtranslate_wrapper',
+    switcher_horizontal_position: 'right',
+    switcher_vertical_position: 'top'
+  };
 
-    addSubmenuLink(courseLink, 'Courses', 'courses.html');
-    addSubmenuLink(showcaseLink, 'Showcase', 'showcase.html');
-    toggle.setAttribute('aria-controls', submenu.id);
-    group.append(academyLink, toggle, submenu);
-    primaryNav.insertBefore(group, primaryNav.children[Array.from(primaryNav.children).indexOf(academyLink)] || null);
-
-    toggle.addEventListener('click', () => {
-      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!isOpen));
-      toggle.setAttribute('aria-label', isOpen ? 'Open Academy submenu' : 'Close Academy submenu');
-      submenu.hidden = isOpen;
-      group.classList.toggle('is-open', !isOpen);
-    });
-    document.addEventListener('click', (event) => {
-      if (!group.contains(event.target)) {
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Open Academy submenu');
-        submenu.hidden = true;
-        group.classList.remove('is-open');
-      }
-    });
-    group.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Open Academy submenu');
-        submenu.hidden = true;
-        group.classList.remove('is-open');
-        toggle.focus();
-      }
-    });
+  if (!document.querySelector('script[data-relaxum-language="gtranslate"]')) {
+    const translator = document.createElement('script');
+    translator.src = 'https://cdn.gtranslate.net/widgets/latest/dropdown.js';
+    translator.defer = true;
+    translator.dataset.relaxumLanguage = 'gtranslate';
+    document.head.append(translator);
   }
 }
 
