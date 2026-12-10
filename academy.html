@@ -5,14 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1746a2">
   <meta name="description" content="Explore Relaxum Academy courses, meet mentors and discover learning opportunities for personal and professional growth.">
+  <link rel="canonical" href="https://nkusijo.github.io/Relaxumwebsite/academy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Relaxum Academy — Courses, Mentors & Learning">
+  <meta property="og:description" content="Explore Relaxum Academy courses, meet mentors and discover learning opportunities for personal and professional growth.">
+  <meta property="og:url" content="https://nkusijo.github.io/Relaxumwebsite/academy.html">
+  <meta name="twitter:card" content="summary">
   <title>Relaxum Academy — Courses, Mentors & Learning</title>
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Who can apply to Relaxum Academy?","acceptedAnswer":{"@type":"Answer","text":"Eligibility requirements vary by course and programme. Applicants should review the specific requirements shown for each course or mentor opportunity before applying."}},
+      {"@type":"Question","name":"How does the application process work?","acceptedAnswer":{"@type":"Answer","text":"Complete the relevant student or mentor form with accurate contact and programme information. Applications are reviewed after submission, and follow-up will be based on the details provided."}},
+      {"@type":"Question","name":"Are course fees included in the programme?","acceptedAnswer":{"@type":"Answer","text":"Fees are announced with each course. Available costs, payment terms and any concessions will be shared before registration for that course is confirmed."}},
+      {"@type":"Question","name":"What are the mentor programme requirements?","acceptedAnswer":{"@type":"Answer","text":"Mentor applicants should have relevant knowledge or experience, be willing to guide learners and demonstrate availability for the agreed mentoring format."}},
+      {"@type":"Question","name":"How long does application review take?","acceptedAnswer":{"@type":"Answer","text":"Applications are reviewed after submission. Review timing may vary depending on the programme, application volume and availability."}},
+      {"@type":"Question","name":"Will I receive confirmation after submitting a form?","acceptedAnswer":{"@type":"Answer","text":"After a successful submission, you will be redirected to the Relaxum Academy thank-you page confirming that your information has been received."}}
+    ]
+  }
+  </script>
   <style>
     .academy-page{min-height:500px;padding:82px max(9vw,28px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:6vw;background:linear-gradient(120deg,#f8faff 0%,#eef3ff 100%)}
     .academy-copy{max-width:620px}.academy-copy h1{margin-bottom:18px;font-size:clamp(42px,5.3vw,68px);line-height:1.08}.academy-copy h1 span{color:var(--blue)}
-    .academy-copy>p:not(.eyebrow){max-width:540px;color:var(--muted);font-size:17px;line-height:1.75}.academy-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}.academy-primary-link,.academy-secondary-link{min-height:46px;padding:13px 20px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;font-weight:700}.academy-primary-link{background:var(--blue);color:#fff}.academy-primary-link:hover{background:#103887}.academy-secondary-link{border:1px solid #dce4f6;color:var(--blue)}
-    .academy-art{position:relative;min-height:340px;max-width:450px;width:100%;justify-self:center;display:grid;place-items:center;border-radius:48% 52% 43% 57%/54% 43% 57% 46%;background:linear-gradient(145deg,#dfe8ff,#edf2ff)}.academy-art:before,.academy-art:after{content:"";position:absolute;border-radius:50%;border:1px solid #acc0ef}.academy-art:before{width:74%;height:74%}.academy-art:after{width:46%;height:46%;background:#1746a209}.academy-art span{position:relative;z-index:1;font:800 clamp(38px,5vw,64px) Manrope,Arial,sans-serif;letter-spacing:.12em;color:#1746a2}
-    .academy-catalog{padding:76px max(9vw,28px);background:#fff}.catalog-heading{max-width:680px;margin:0 auto 34px;text-align:center}.catalog-heading h2{margin-bottom:12px;font-size:clamp(30px,4vw,44px)}
+    .academy-copy>p:not(.eyebrow){max-width:540px;color:var(--muted);font-size:17px;line-height:1.75}.academy-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}.academy-primary-link,.academy-secondary-link{min-height:44px;padding:12px 18px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;font-weight:800}.academy-primary-link{background:var(--blue);color:#fff}.academy-secondary-link{border:1px solid #dce4f6;background:#fff;color:var(--blue)}
+    .academy-art{position:relative;min-height:340px;max-width:450px;width:100%;justify-self:center;display:grid;place-items:center;border-radius:48% 52% 43% 57%/54% 43% 57% 46%;background:linear-gradient(145deg,#1746a2,#315fc0 58%,#91aee5);box-shadow:0 24px 55px #1746a223;color:#fff;font:800 24px Manrope,Arial,sans-serif}
+    .academy-catalog{padding:76px max(9vw,28px);background:#fff}.catalog-heading{max-width:680px;margin:0 auto 34px;text-align:center}.catalog-heading h2{margin-bottom:12px;font-size:clamp(30px,4vw,44px)}.catalog-heading>p:last-child{color:var(--muted);line-height:1.7}
     .topic-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.topic-card{min-height:220px;padding:24px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:.2s ease}.topic-card-link:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1746a212}.topic-card-link.topic-card-course{background:var(--blue);border-color:var(--blue);color:#fff}.topic-card-link.topic-card-course p{color:#eef3ff}.topic-card-link.topic-card-course .topic-number,.topic-card-link.topic-card-course .topic-status{color:#cfdbff}.topic-card h3{margin:9px 0 9px;font-size:20px}.topic-card p{min-height:72px;margin:0 0 18px;color:var(--muted);line-height:1.6}.topic-number{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.12em}.topic-status{font-size:12px;font-weight:800;color:#7f8ba1}.topic-card-link.topic-card-course .topic-status{color:#dce5ff}
     .academy-note{max-width:1100px;margin:28px auto 0;padding:20px 22px;border-left:3px solid var(--blue);border-radius:0 10px 10px 0;background:#eef3ff;color:#53617a;line-height:1.7}.academy-note strong{color:#1746a2}
     .academy-faq{padding:76px max(9vw,28px);background:#f8faff}.faq-inner{max-width:760px;margin:0 auto}.faq-heading{text-align:center;margin-bottom:30px}.faq-heading h2{margin-bottom:12px;font-size:clamp(30px,4vw,44px)}
@@ -29,7 +49,7 @@
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Relaxum home"><span class="brand-mark" aria-hidden="true">R</span><span class="brand-name">Relaxum</span></a>
     <nav aria-label="Main navigation">
-      <a href="index.html#music">Music</a><a href="index.html#books">Books</a><a href="academy.html" aria-current="page">Academy</a><a href="courses.html">Courses</a><a href="mentor.html">Mentor</a><a href="index.html#about">About</a><a class="nav-contact" href="index.html#contact">Contact</a>
+      <a href="index.html#music">Music</a><a href="index.html#books">Books</a><a href="academy.html" aria-current="page">Academy</a><a href="courses.html">Courses</a><a href="mentor.html">Mentor</a><a href="#faq">FAQ</a><a href="index.html#about">About</a><a class="nav-contact" href="index.html#contact">Contact</a>
     </nav>
   </header>
 
