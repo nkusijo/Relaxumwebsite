@@ -66,6 +66,22 @@
   const main = document.querySelector('main#main');
   if (!main || !/^(?:index\.html)?$/i.test(window.location.pathname.split('/').pop() || 'index.html')) return;
   document.body.classList.add('relaxum-home');
+
+  // Make the app shortcuts prominent and link external services directly.
+  const addAppStyles = () => {
+    if (document.getElementById('relaxum-app-shortcut-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'relaxum-app-shortcut-styles';
+    style.textContent = `
+      .app-rail-content .app-shortcut{display:flex!important;width:100%;min-height:48px!important;align-items:center;gap:12px;padding:8px 10px!important;margin:4px 0!important;border:1px solid #e6eaf2;border-radius:10px;background:#fff;color:#17243b;font-size:14px!important;font-weight:700;}
+      .app-rail-content .app-shortcut:hover,.app-rail-content .app-shortcut:focus-visible{border-color:#b9c9ed;background:#f4f7ff;color:#1746a2;}
+      .app-rail-content .app-shortcut span:first-child{width:32px!important;height:32px!important;flex:0 0 32px;display:grid;place-items:center;border-radius:9px;background:#eef3ff;color:#1746a2;font-size:17px!important;font-weight:900;}
+      .app-rail-content .app-shortcut .google-app-icon{background:#fff;color:#4285f4!important;font-family:Arial,sans-serif;font-size:22px!important;}
+    `;
+    document.head.append(style);
+  };
+  addAppStyles();
+
   if (main.querySelector('.relaxum-home-grid')) {
     const existingPanel = main.querySelector('.imigongo-panel');
     if (existingPanel) existingPanel.replaceChildren();
@@ -80,11 +96,12 @@
   leftRail.innerHTML = `
     <div class="imigongo-panel" role="img" aria-label="Decorative geometric pattern"></div>
     <div class="app-rail-content"><p class="rail-eyebrow">Explore Relaxum</p><h2>Apps & sections</h2>
-      <a class="app-shortcut" href="#programmes"><span aria-hidden="true">▶</span><span>YouTube</span></a>
+      <a class="app-shortcut" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span><span>YouTube</span></a>
+      <a class="app-shortcut" href="https://www.google.com/" target="_blank" rel="noopener noreferrer"><span class="google-app-icon" aria-hidden="true">G</span><span>Google</span></a>
       <a class="app-shortcut" href="#music"><span aria-hidden="true">♫</span><span>Music</span></a>
       <a class="app-shortcut" href="#books"><span aria-hidden="true">▤</span><span>Books</span></a>
       <a class="app-shortcut" href="academy.html"><span aria-hidden="true">✦</span><span>Academy</span></a>
-      <p class="app-connection-note">More app connections can be added here when you choose the services and provide their links.</p>
+      <p class="app-connection-note">More app links can be added when you choose the services.</p>
     </div>`;
 
   const content = document.createElement('div');
@@ -94,8 +111,7 @@
   rightRail.setAttribute('aria-label', 'Advertising space');
   rightRail.innerHTML = '<section class="ad-placeholder"><p class="rail-eyebrow">Reserved space</p><h2>Google Ads</h2><div class="ad-placeholder-lines" aria-hidden="true"><i></i><i></i><i></i></div><p>Advertising will appear here after an AdSense account and approved ad unit are connected.</p></section>';
 
-  const children = Array.from(main.children);
-  children.forEach((child) => content.append(child));
+  Array.from(main.children).forEach((child) => content.append(child));
   layout.append(leftRail, content, rightRail);
   main.append(layout);
 
