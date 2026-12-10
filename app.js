@@ -63,6 +63,7 @@ if (registrationForm) {
       registrationForm.action = endpointUrl.href;
       registrationForm.method = 'post';
       registrationForm.enctype = 'application/x-www-form-urlencoded';
+      addHiddenField('_subject', 'Relaxum Academy — Student registration');
       addHiddenField('_next', new URL('academy-success.html', scriptUrl).href);
 
       // Formspree's _gotcha honeypot helps filter automated submissions.
