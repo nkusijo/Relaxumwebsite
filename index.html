@@ -8,6 +8,7 @@
   <title>Relaxum — Music, Books & Learning</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="music-section.css">
+  <link rel="stylesheet" href="books-section.css">
   <style>
     .news-section,.programmes-section{padding:76px max(9vw,28px)}
     .section-heading{max-width:680px;margin:0 auto 34px;text-align:center}
@@ -52,21 +53,13 @@
           <a class="button button-secondary" href="#programmes">View programmes</a>
         </div>
       </div>
-      <div class="hero-art" aria-label="Relaxum artwork" role="img">
-        <span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-placeholder">Relaxum</span>
-      </div>
+      <div class="hero-art" aria-label="Relaxum artwork" role="img"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-placeholder">Relaxum</span></div>
     </section>
 
-    <section class="intro-strip" aria-label="Relaxum categories">
-      <p><span class="dot"></span> News and programmes</p><p>Music and books</p><p>Learning and mentoring</p>
-    </section>
+    <section class="intro-strip" aria-label="Relaxum categories"><p><span class="dot"></span> News and programmes</p><p>Music and books</p><p>Learning and mentoring</p></section>
 
     <section class="news-section" id="news" aria-labelledby="news-title">
-      <div class="section-heading">
-        <p class="eyebrow">News and updates <span class="demo-label">Sample</span></p>
-        <h2 id="news-title">What is happening at Relaxum</h2>
-        <p>Relaxum news will appear here in an easy-to-read feed. Each story will show a date, a short introduction and a link to the full story.</p>
-      </div>
+      <div class="section-heading"><p class="eyebrow">News and updates <span class="demo-label">Sample</span></p><h2 id="news-title">What is happening at Relaxum</h2><p>Relaxum news will appear here in an easy-to-read feed. Each story will show a date, a short introduction and a link to the full story.</p></div>
       <div class="news-grid">
         <article class="news-card" id="news-update-1"><time datetime="2026-12-12">12 December 2026</time><h3>Relaxum prepares for its next chapter</h3><p>This is a sample update showing how Relaxum news could introduce a new project, idea or community activity.</p><a href="#news-update-1">Continue reading →</a></article>
         <article class="news-card" id="news-update-2"><time datetime="2026-12-18">18 December 2026</time><h3>A new music and learning collection is being planned</h3><p>This example highlights the kind of short announcement that helps visitors understand an upcoming opportunity.</p><a href="#news-update-2">Continue reading →</a></article>
@@ -75,22 +68,12 @@
     </section>
 
     <section class="programmes-section" id="programmes" aria-labelledby="programmes-title">
-      <div class="section-heading">
-        <p class="eyebrow">YouTube programmes</p>
-        <h2 id="programmes-title">Upcoming programme</h2>
-        <p>The schedule below shows the confirmed event details. The YouTube link will be added when the video is published.</p>
-      </div>
-      <div class="programme-grid">
-        <article class="programme-card"><span class="programme-tag">Confirmed event</span><time datetime="2027-02-12T17:00:00+01:00">12 February 2027 · 5:00 PM Oslo time (CET, UTC+1)</time><h3>Joseph Nkusi is launching a new website</h3><p>Join the launch programme for a first look at the new website and its purpose.</p><span class="programme-link programme-link-preview">YouTube link coming soon</span></article>
-      </div>
+      <div class="section-heading"><p class="eyebrow">YouTube programmes</p><h2 id="programmes-title">Upcoming programme</h2><p>The schedule below shows the confirmed event details. The YouTube link will be added when the video is published.</p></div>
+      <div class="programme-grid"><article class="programme-card"><span class="programme-tag">Confirmed event</span><time datetime="2027-02-12T17:00:00+01:00">12 February 2027 · 5:00 PM Oslo time (CET, UTC+1)</time><h3>Joseph Nkusi is launching a new website</h3><p>Join the launch programme for a first look at the new website and its purpose.</p><span class="programme-link programme-link-preview">YouTube link coming soon</span></article></div>
     </section>
 
     <section class="music-section" id="music" aria-labelledby="music-title">
-      <div class="section-heading">
-        <p class="eyebrow">Curated listening <span class="demo-label">Public domain & licensed</span></p>
-        <h2 id="music-title">Six classical recordings</h2>
-        <p>These recordings are clearly identified as public-domain or licensed sources and are not presented as Relaxum releases.</p>
-      </div>
+      <div class="section-heading"><p class="eyebrow">Curated listening <span class="demo-label">Public domain & licensed</span></p><h2 id="music-title">Six classical recordings</h2><p>These recordings are clearly identified as public-domain or licensed sources and are not presented as Relaxum releases.</p></div>
       <div class="music-grid">
         <article class="music-card"><span class="music-public-domain">Public domain</span><h3>Symphony No. 5, 1st Movement</h3><p class="music-composer">Ludwig van Beethoven · United States Marine Band</p><audio controls preload="none" src="https://upload.wikimedia.org/wikipedia/commons/b/b6/Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg"></audio><a class="music-source" href="https://commons.wikimedia.org/wiki/File:Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg" target="_blank" rel="noopener noreferrer">View source and licence →</a></article>
         <article class="music-card"><span class="music-public-domain">Public domain</span><h3>Clair de lune</h3><p class="music-composer">Claude Debussy · Public-domain performance</p><audio controls preload="none" src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Debussy_-_Suite_bergamasque_-_3._Clair_de_Lune.ogg"></audio><a class="music-source" href="https://commons.wikimedia.org/wiki/File:Debussy_-_Suite_bergamasque_-_3._Clair_de_Lune.ogg" target="_blank" rel="noopener noreferrer">View source and licence →</a></article>
@@ -101,7 +84,15 @@
       </div>
     </section>
 
-    <section class="coming-section coming-section-light" id="books"><div class="coming-mark" aria-hidden="true">B</div><p class="eyebrow">Books</p><h2>The book collection is coming soon.</h2><p>Digital and print editions will be listed after the titles and formats are confirmed.</p></section>
+    <section class="books-section" id="books" aria-labelledby="books-title">
+      <div class="section-heading"><p class="eyebrow">Curated reading <span class="demo-label">Public domain</span></p><h2 id="books-title">Three classics to discover</h2><p>These public-domain works are included for readers to explore and are not presented as Relaxum publications.</p></div>
+      <div class="book-grid">
+        <article class="book-card"><span class="book-public-domain">Public domain</span><h3>Pride and Prejudice</h3><p class="book-author">By Jane Austen</p><p class="book-year">First published 1813</p><a class="book-link" href="https://www.gutenberg.org/ebooks/1342" target="_blank" rel="noopener noreferrer">Read on Project Gutenberg →</a><small>Project Gutenberg eBook #1342</small></article>
+        <article class="book-card"><span class="book-public-domain">Public domain</span><h3>Frankenstein; or, The Modern Prometheus</h3><p class="book-author">By Mary Wollstonecraft Shelley</p><p class="book-year">First published 1818</p><a class="book-link" href="https://www.gutenberg.org/ebooks/84" target="_blank" rel="noopener noreferrer">Read on Project Gutenberg →</a><small>Project Gutenberg eBook #84</small></article>
+        <article class="book-card"><span class="book-public-domain">Public domain</span><h3>Alice’s Adventures in Wonderland</h3><p class="book-author">By Lewis Carroll</p><p class="book-year">First published 1865</p><a class="book-link" href="https://www.gutenberg.org/ebooks/11" target="_blank" rel="noopener noreferrer">Read on Project Gutenberg →</a><small>Project Gutenberg eBook #11</small></article>
+      </div>
+    </section>
+
     <section class="launch-prep" aria-labelledby="launch-prep-title"><div class="launch-prep-heading"><p class="eyebrow">Launch preparation</p><h2 id="launch-prep-title">What we're getting ready</h2><p>Relaxum is still preparing these areas for a more complete launch.</p></div><ol class="launch-list"><li class="launch-item"><span class="launch-number">01</span><h3>Music titles</h3><p>Final song and album titles with approved artwork.</p></li><li class="launch-item"><span class="launch-number">02</span><h3>Book titles</h3><p>Confirmed digital and print editions.</p></li><li class="launch-item"><span class="launch-number">03</span><h3>Academy programmes</h3><p>Course formats, mentors and schedules.</p></li></ol></section>
     <section class="about-section" id="about"><div class="about-mark" aria-hidden="true">R<span>.</span></div><div><p class="eyebrow">About Relaxum</p><h2>A place for the things<br>you love to discover.</h2><p>Relaxum brings music, books, learning and inspiring conversations into one developing community.</p></div></section>
     <section class="contact-section" id="contact"><p class="eyebrow">Stay connected</p><h2>More to come.</h2><p>Confirmed public contact details and programme information will be added when they are ready.</p></section>
