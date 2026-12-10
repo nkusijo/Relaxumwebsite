@@ -1,21 +1,23 @@
 const scriptUrl = document.currentScript?.src || new URL('app.js', document.baseURI).href;
 
-const stageStyles = ['improvements.css', 'navigation-audit.css', 'collections.css', 'form-audit.css', 'music-section.css', 'academy-navigation.css'];
+const stageStyles = ['improvements.css', 'navigation-audit.css', 'collections.css', 'form-audit.css', 'music-section.css', 'academy-navigation.css', 'language-switcher.css', 'homepage-layout.css'];
 stageStyles.forEach((fileName) => {
   if (!document.querySelector(`link[data-relaxum-style="${fileName}"]`)) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = new URL(fileName, scriptUrl).href;
+    const version = fileName === 'homepage-layout.css' ? '?v=20261210-3' : '';
+    link.href = new URL(`${fileName}${version}`, scriptUrl).href;
     link.dataset.relaxumStyle = fileName;
     document.head.append(link);
   }
 });
 
-const stageScripts = ['collections.js', 'form-audit.js', 'music-section.js', 'licensed-music-section.js', 'social-links.js'];
+const stageScripts = ['collections.js', 'form-audit.js', 'music-section.js', 'licensed-music-section.js', 'homepage-layout.js', 'social-links.js'];
 stageScripts.forEach((fileName) => {
   if (!document.querySelector(`script[data-relaxum-script="${fileName}"]`)) {
     const script = document.createElement('script');
-    script.src = new URL(fileName, scriptUrl).href;
+    const version = fileName === 'homepage-layout.js' ? '?v=20261210-3' : '';
+    script.src = new URL(`${fileName}${version}`, scriptUrl).href;
     script.defer = true;
     script.dataset.relaxumScript = fileName;
     document.head.append(script);
@@ -95,7 +97,7 @@ document.querySelectorAll('.site-header nav a').forEach((link) => {
   }
 });
 
-// Keep Academy as the parent navigation item; Courses and Showcase are its subsections.
+// Courses and Showcase are subsections of Academy in the main navigation.
 const primaryNav = document.querySelector('.site-header nav');
 if (primaryNav && !primaryNav.querySelector('.academy-nav-group')) {
   const links = Array.from(primaryNav.querySelectorAll('a'));
@@ -132,7 +134,7 @@ if (primaryNav && !primaryNav.querySelector('.academy-nav-group')) {
     addSubmenuLink(showcaseLink, 'Showcase', 'showcase.html');
     toggle.setAttribute('aria-controls', submenu.id);
     group.append(academyLink, toggle, submenu);
-    primaryNav.insertBefore(group, primaryNav.children[Array.from(primaryNav.children).indexOf(academyLink)] || null);
+    primaryNav.insertBefore(group, academyLink);
 
     toggle.addEventListener('click', () => {
       const isOpen = toggle.getAttribute('aria-expanded') === 'true';
@@ -161,7 +163,7 @@ if (primaryNav && !primaryNav.querySelector('.academy-nav-group')) {
   }
 }
 
-// Add the free GTranslate language selector for testing.
+// Add GTranslate with Kinyarwanda included in the language selector.
 if (primaryNav && !document.querySelector('.language-switcher')) {
   const switcher = document.createElement('div');
   switcher.className = 'language-switcher';
@@ -173,7 +175,7 @@ if (primaryNav && !document.querySelector('.language-switcher')) {
 
   window.gtranslateSettings = {
     default_language: 'en',
-    languages: ['en', 'fr', 'de', 'es', 'it', 'pt', 'no', 'sv', 'sw'],
+    languages: ['en', 'fr', 'de', 'es', 'it', 'pt', 'no', 'sv', 'sw', 'rw'],
     wrapper_selector: '.gtranslate_wrapper',
     switcher_horizontal_position: 'right',
     switcher_vertical_position: 'top'
