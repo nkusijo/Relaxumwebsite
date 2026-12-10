@@ -1,5 +1,6 @@
 .language-switcher{display:inline-flex;align-items:center;flex:0 0 auto;margin-left:2px}
 .language-switcher .gtranslate_wrapper{display:inline-flex;align-items:center}
-.language-switcher select{min-height:36px;max-width:86px;padding:7px 28px 7px 9px;border:1px solid #dce4f6;border-radius:999px;background:#fff;color:#53617a;font-size:12px;font-weight:700;cursor:pointer}
+.language-switcher select{min-height:36px;max-width:150px;width:150px;padding:7px 28px 7px 9px;border:1px solid #dce4f6;border-radius:999px;background:#fff;color:#53617a;font-size:12px;font-weight:700;cursor:pointer;text-overflow:ellipsis}
 .language-switcher select:focus-visible{outline:3px solid #91abe8;outline-offset:2px}
-@media(max-width:760px){.language-switcher{margin-left:auto}.language-switcher select{min-height:34px}}
+.language-switcher a,.language-switcher button{min-width:150px;font-size:12px}
+@media(max-width:760px){.language-switcher{margin-left:auto}.language-switcher select{min-height:34px;width:150px}}

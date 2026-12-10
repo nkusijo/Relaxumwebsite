@@ -5,7 +5,7 @@ stageStyles.forEach((fileName) => {
   if (!document.querySelector(`link[data-relaxum-style="${fileName}"]`)) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    const version = fileName === 'homepage-layout.css' ? '?v=20261210-3' : '';
+    const version = fileName === 'homepage-layout.css' ? '?v=20261210-4' : '';
     link.href = new URL(`${fileName}${version}`, scriptUrl).href;
     link.dataset.relaxumStyle = fileName;
     document.head.append(link);
@@ -16,7 +16,7 @@ const stageScripts = ['collections.js', 'form-audit.js', 'music-section.js', 'li
 stageScripts.forEach((fileName) => {
   if (!document.querySelector(`script[data-relaxum-script="${fileName}"]`)) {
     const script = document.createElement('script');
-    const version = fileName === 'homepage-layout.js' ? '?v=20261210-3' : '';
+    const version = fileName === 'homepage-layout.js' ? '?v=20261210-4' : '';
     script.src = new URL(`${fileName}${version}`, scriptUrl).href;
     script.defer = true;
     script.dataset.relaxumScript = fileName;
@@ -97,7 +97,6 @@ document.querySelectorAll('.site-header nav a').forEach((link) => {
   }
 });
 
-// Courses and Showcase are subsections of Academy in the main navigation.
 const primaryNav = document.querySelector('.site-header nav');
 if (primaryNav && !primaryNav.querySelector('.academy-nav-group')) {
   const links = Array.from(primaryNav.querySelectorAll('a'));
@@ -163,7 +162,8 @@ if (primaryNav && !primaryNav.querySelector('.academy-nav-group')) {
   }
 }
 
-// Add GTranslate with Kinyarwanda included in the language selector.
+// GTranslate language selector. Keep 'rw' as the internal language code,
+// but display the requested full language name to visitors.
 if (primaryNav && !document.querySelector('.language-switcher')) {
   const switcher = document.createElement('div');
   switcher.className = 'language-switcher';
@@ -188,6 +188,19 @@ if (primaryNav && !document.querySelector('.language-switcher')) {
     translator.dataset.relaxumLanguage = 'gtranslate';
     document.head.append(translator);
   }
+
+  const showKinyarwandaName = () => {
+    document.querySelectorAll('.gtranslate_wrapper option, .gtranslate_wrapper a, .gtranslate_wrapper button, .gtranslate_wrapper span').forEach((element) => {
+      if ((element.value === 'rw' || element.getAttribute('data-lang') === 'rw' || element.textContent.trim().toLowerCase() === 'rw')) {
+        if ('value' in element && element.tagName === 'OPTION') element.textContent = 'Kinyarwanda';
+        else element.textContent = 'Kinyarwanda';
+      }
+    });
+  };
+  showKinyarwandaName();
+  const languageObserver = new MutationObserver(showKinyarwandaName);
+  languageObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+  window.setTimeout(() => languageObserver.disconnect(), 30000);
 }
 
 document.querySelectorAll('img').forEach((image) => {
