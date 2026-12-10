@@ -1,23 +1,21 @@
 const scriptUrl = document.currentScript?.src || new URL('app.js', document.baseURI).href;
 
-const stageStyles = ['improvements.css', 'navigation-audit.css', 'collections.css', 'form-audit.css', 'music-section.css', 'academy-navigation.css', 'language-switcher.css', 'homepage-layout.css'];
+const stageStyles = ['improvements.css', 'navigation-audit.css', 'collections.css', 'form-audit.css', 'music-section.css', 'academy-navigation.css'];
 stageStyles.forEach((fileName) => {
   if (!document.querySelector(`link[data-relaxum-style="${fileName}"]`)) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    const version = fileName === 'homepage-layout.css' ? '?v=20261210-2' : '';
-    link.href = new URL(`${fileName}${version}`, scriptUrl).href;
+    link.href = new URL(fileName, scriptUrl).href;
     link.dataset.relaxumStyle = fileName;
     document.head.append(link);
   }
 });
 
-const stageScripts = ['collections.js', 'form-audit.js', 'music-section.js', 'licensed-music-section.js', 'homepage-layout.js'];
+const stageScripts = ['collections.js', 'form-audit.js', 'music-section.js', 'licensed-music-section.js', 'social-links.js'];
 stageScripts.forEach((fileName) => {
   if (!document.querySelector(`script[data-relaxum-script="${fileName}"]`)) {
     const script = document.createElement('script');
-    const version = fileName === 'homepage-layout.js' ? '?v=20261210-2' : '';
-    script.src = new URL(`${fileName}${version}`, scriptUrl).href;
+    script.src = new URL(fileName, scriptUrl).href;
     script.defer = true;
     script.dataset.relaxumScript = fileName;
     document.head.append(script);
@@ -97,7 +95,7 @@ document.querySelectorAll('.site-header nav a').forEach((link) => {
   }
 });
 
-// Courses and Showcase are subsections of Academy in the main navigation.
+// Keep Academy as the parent navigation item; Courses and Showcase are its subsections.
 const primaryNav = document.querySelector('.site-header nav');
 if (primaryNav && !primaryNav.querySelector('.academy-nav-group')) {
   const links = Array.from(primaryNav.querySelectorAll('a'));
@@ -134,7 +132,7 @@ if (primaryNav && !primaryNav.querySelector('.academy-nav-group')) {
     addSubmenuLink(showcaseLink, 'Showcase', 'showcase.html');
     toggle.setAttribute('aria-controls', submenu.id);
     group.append(academyLink, toggle, submenu);
-    primaryNav.insertBefore(group, academyLink);
+    primaryNav.insertBefore(group, primaryNav.children[Array.from(primaryNav.children).indexOf(academyLink)] || null);
 
     toggle.addEventListener('click', () => {
       const isOpen = toggle.getAttribute('aria-expanded') === 'true';
