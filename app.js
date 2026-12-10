@@ -1,7 +1,7 @@
 const scriptUrl = document.currentScript?.src || new URL('app.js', document.baseURI).href;
 
 // Stage 4 SEO enhancements.
-const stageStyles = ['improvements.css', 'navigation-audit.css', 'collections.css', 'form-audit.css'];
+const stageStyles = ['improvements.css', 'navigation-audit.css', 'collections.css', 'form-audit.css', 'music-section.css'];
 stageStyles.forEach((fileName) => {
   if (!document.querySelector(`link[data-relaxum-style="${fileName}"]`)) {
     const link = document.createElement('link');
@@ -12,7 +12,7 @@ stageStyles.forEach((fileName) => {
   }
 });
 
-const stageScripts = ['collections.js', 'form-audit.js'];
+const stageScripts = ['collections.js', 'form-audit.js', 'music-section.js'];
 stageScripts.forEach((fileName) => {
   if (!document.querySelector(`script[data-relaxum-script="${fileName}"]`)) {
     const script = document.createElement('script');
@@ -62,7 +62,6 @@ if (/academy-success\.html$/i.test(window.location.pathname)) {
   addMeta({ name: 'robots', content: 'noindex, follow' });
 }
 
-// Organization structured data for the public website.
 if (!document.querySelector('script[data-relaxum-seo="organization"]')) {
   const organization = document.createElement('script');
   organization.type = 'application/ld+json';
@@ -80,7 +79,6 @@ if (!document.querySelector('script[data-relaxum-seo="organization"]')) {
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
-// Accessible skip-link and current-navigation state.
 if (!document.querySelector('.skip-link')) {
   const skip = document.createElement('a');
   skip.className = 'skip-link';
@@ -103,7 +101,6 @@ document.querySelectorAll('img').forEach((image) => {
   if (!image.hasAttribute('decoding')) image.decoding = 'async';
 });
 
-// Academy form handling.
 const registrationForm = document.querySelector('.registration-form');
 if (registrationForm) {
   const notice = registrationForm.querySelector('.registration-notice');
