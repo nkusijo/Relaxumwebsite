@@ -21,7 +21,7 @@
     const searchForm = document.createElement('form');
     searchForm.className = 'site-search';
     searchForm.setAttribute('role', 'search');
-    searchForm.innerHTML = '<label class="visually-hidden" for="relaxum-search">Search Relaxum</label><input id="relaxum-search" type="search" placeholder="Search or research…" autocomplete="off"><button type="submit" aria-label="Search">⌕</button><div class="site-search-results" role="status" aria-live="polite" hidden></div>';
+    searchForm.innerHTML = '<label class="visually-hidden" for="relaxum-search">Search Relaxum</label><input id="relaxum-search" type="search" placeholder="Search or research…" autocomplete="off"><button type="submit" aria-label="Search">⌕</button><div class="site-search-results" role="status" aria-live="polite" hidden></div>'; 
     tools.append(searchForm);
     const languageSwitcher = nav.querySelector('.language-switcher');
     if (languageSwitcher) tools.append(languageSwitcher);
@@ -74,7 +74,7 @@
   leftRail.className = 'home-app-rail';
   leftRail.setAttribute('aria-label', 'Relaxum app links');
   leftRail.innerHTML = `
-    <div class="imigongo-panel" aria-label="Imigongo-inspired Rwandan geometric design" role="img"><span>IMIGONGO</span><small>Rwanda</small></div>
+    <div class="imigongo-panel" aria-label="Relaxum geometric panel" role="img"></div>
     <div class="app-rail-content"><p class="rail-eyebrow">Explore Relaxum</p><h2>Apps & sections</h2>
       <a class="app-shortcut" href="#programmes"><span aria-hidden="true">▶</span><span>YouTube</span></a>
       <a class="app-shortcut" href="#music"><span aria-hidden="true">♫</span><span>Music</span></a>
