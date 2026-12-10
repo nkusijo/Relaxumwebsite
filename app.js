@@ -1,6 +1,6 @@
 const scriptUrl = document.currentScript?.src || new URL('app.js', document.baseURI).href;
 
-const stageStyles = ['improvements.css', 'navigation-audit.css', 'collections.css', 'form-audit.css', 'music-section.css', 'academy-navigation.css', 'language-switcher.css'];
+const stageStyles = ['improvements.css', 'navigation-audit.css', 'collections.css', 'form-audit.css', 'music-section.css', 'academy-navigation.css', 'language-switcher.css', 'homepage-layout.css'];
 stageStyles.forEach((fileName) => {
   if (!document.querySelector(`link[data-relaxum-style="${fileName}"]`)) {
     const link = document.createElement('link');
@@ -11,7 +11,7 @@ stageStyles.forEach((fileName) => {
   }
 });
 
-const stageScripts = ['collections.js', 'form-audit.js', 'music-section.js', 'licensed-music-section.js'];
+const stageScripts = ['collections.js', 'form-audit.js', 'music-section.js', 'licensed-music-section.js', 'homepage-layout.js'];
 stageScripts.forEach((fileName) => {
   if (!document.querySelector(`script[data-relaxum-script="${fileName}"]`)) {
     const script = document.createElement('script');
@@ -95,13 +95,77 @@ document.querySelectorAll('.site-header nav a').forEach((link) => {
   }
 });
 
-// Add a compact language selector to the header. GTranslate provides a free test widget.
+// Courses and Showcase are subsections of Academy in the main navigation.
 const primaryNav = document.querySelector('.site-header nav');
+if (primaryNav && !primaryNav.querySelector('.academy-nav-group')) {
+  const links = Array.from(primaryNav.querySelectorAll('a'));
+  const fileNameFor = (link) => (link?.getAttribute('href') || '').split('#')[0].split('/').pop().toLowerCase();
+  const academyLink = links.find((link) => fileNameFor(link) === 'academy.html');
+
+  if (academyLink) {
+    const courseLink = links.find((link) => fileNameFor(link) === 'courses.html');
+    const showcaseLink = links.find((link) => fileNameFor(link) === 'showcase.html');
+    const group = document.createElement('div');
+    group.className = 'academy-nav-group';
+    const toggle = document.createElement('button');
+    toggle.className = 'academy-nav-toggle';
+    toggle.type = 'button';
+    toggle.setAttribute('aria-label', 'Open Academy submenu');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '<span aria-hidden="true">⌄</span>';
+    const submenu = document.createElement('div');
+    submenu.className = 'academy-submenu';
+    submenu.id = 'academy-submenu';
+    submenu.hidden = true;
+
+    const addSubmenuLink = (existingLink, label, href) => {
+      const link = existingLink || document.createElement('a');
+      link.textContent = label;
+      link.href = href;
+      link.removeAttribute('aria-current');
+      if (currentPath.toLowerCase() === href.toLowerCase()) link.setAttribute('aria-current', 'page');
+      submenu.append(link);
+      if (existingLink) existingLink.remove();
+    };
+
+    addSubmenuLink(courseLink, 'Courses', 'courses.html');
+    addSubmenuLink(showcaseLink, 'Showcase', 'showcase.html');
+    toggle.setAttribute('aria-controls', submenu.id);
+    group.append(academyLink, toggle, submenu);
+    primaryNav.insertBefore(group, academyLink);
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Open Academy submenu' : 'Close Academy submenu');
+      submenu.hidden = isOpen;
+      group.classList.toggle('is-open', !isOpen);
+    });
+    document.addEventListener('click', (event) => {
+      if (!group.contains(event.target)) {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open Academy submenu');
+        submenu.hidden = true;
+        group.classList.remove('is-open');
+      }
+    });
+    group.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open Academy submenu');
+        submenu.hidden = true;
+        group.classList.remove('is-open');
+        toggle.focus();
+      }
+    });
+  }
+}
+
+// Add the free GTranslate language selector for testing.
 if (primaryNav && !document.querySelector('.language-switcher')) {
   const switcher = document.createElement('div');
   switcher.className = 'language-switcher';
   switcher.setAttribute('aria-label', 'Choose website language');
-
   const wrapper = document.createElement('div');
   wrapper.className = 'gtranslate_wrapper';
   switcher.append(wrapper);
