@@ -1,6 +1,5 @@
 const scriptUrl = document.currentScript?.src || new URL('app.js', document.baseURI).href;
 
-// Stage 4 SEO enhancements.
 const stageStyles = ['improvements.css', 'navigation-audit.css', 'collections.css', 'form-audit.css', 'music-section.css'];
 stageStyles.forEach((fileName) => {
   if (!document.querySelector(`link[data-relaxum-style="${fileName}"]`)) {
@@ -12,7 +11,7 @@ stageStyles.forEach((fileName) => {
   }
 });
 
-const stageScripts = ['collections.js', 'form-audit.js', 'music-section.js'];
+const stageScripts = ['collections.js', 'form-audit.js', 'music-section.js', 'licensed-music-section.js'];
 stageScripts.forEach((fileName) => {
   if (!document.querySelector(`script[data-relaxum-script="${fileName}"]`)) {
     const script = document.createElement('script');
